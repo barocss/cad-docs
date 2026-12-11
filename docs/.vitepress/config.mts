@@ -70,11 +70,12 @@ const topNav: DefaultTheme.NavItem[] = [
   },
   {
     text: 'SDK & API',
-    activeMatch: '^/(?:packages/|guide/embedding|agent/(?:cli|tools|ai-ready))',
+    activeMatch: '^/(?:packages/|guide/(?:embedding|starters)|agent/(?:cli|tools|ai-ready))',
     items: [
       {
         text: 'Core TypeScript Libraries',
         items: [
+          { text: 'SDK v0.1.0 Quickstart & Starters', link: '/guide/starters' },
           { text: 'CAD Kernel (@barocss/cad)', link: '/packages/cad/' },
           { text: 'Object API Facade', link: '/packages/api' },
           { text: 'Document Model (@barocss/cad-model)', link: '/packages/cad-model/' },

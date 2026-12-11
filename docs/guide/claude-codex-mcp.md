@@ -228,15 +228,43 @@ When a user clicks a face, edge, or body in CAD Studio while the bridge is activ
 
 ## 4. Complete Structured MCP Tool Catalog (`barocss-cad mcp`)
 
-`barocss-cad mcp --structured` exposes 19 strongly typed JSON-RPC 2.0 tools (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`):
+`barocss-cad mcp --structured` (`@barocss/cad-cli` `v0.3.0-beta.1`) exposes **29 strongly typed JSON-RPC 2.0 tools** (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`, with optional `--step-log <file.jsonl>` audit logging):
 
 | Group | Tools |
 | :--- | :--- |
-| **Workspace & Live Studio** | `workspace_list`, `studio_selection`, `doc_create`, `doc_open`, `doc_save` |
+| **Workspace, Skills & Live Studio** | `workspace_list`, `studio_selection`, `doc_create`, `doc_open`, `doc_save`, `skill_reference` |
 | **Parametric Modeling** | `parameter_set`, `feature_add`, `feature_modify`, `commands_schemas` |
+| **Direct Manipulation & Instant3D (`v0.3.0-beta.1`)** | `move_edge`, `move_face`, `resize_cylinder`, `inspect_entity_provenance`, `edit_upstream_feature` |
+| **CAE & Engineering Analysis** | `analyze_fea`, `analyze_thermal`, `analyze_dfm`, `analyze_tolerance` |
 | **Scripts & Reproducibility** | `export_script`, `replay_script` |
 | **Verification & Visual QA** | `check`, `export_snapshot`, `render_preview`, `compare_picture` |
 | **CAD & Manufacturing I/O** | `import_step`, `export_step`, `export_stl`, `export_asset` |
+
+### Direct Manipulation & Instant3D MCP Workflow (`v0.3.0-beta.1`)
+
+When modifying an existing face, edge, or cylindrical bore/boss directly (without rebuilding the feature tree from scratch):
+
+- **`inspect_entity_provenance`**: Pass `{ "face": "n1.top" }` or `{ "edge": "n1.side0|n1.top" }` (optionally with `dragVector`) to trace which upstream feature/parameter created that 3D entity and preview drag classification (`fillet`, `chamfer`, `slide-face`, `tilt-face`, `maxSafeDistance`).
+- **`edit_upstream_feature`**: Mutate an upstream extrude height, sketch dimension, hole radius, fillet/chamfer size, or shell wall thickness **in place** without appending history nodes (`{ "face": "n1.top", "delta": 4 }` or `{ "nodeIndex": 1, "path": ["height"], "value": 24 }`).
+- **`move_edge`**: Commit an undoable `direct-move-edge` node (`translate`, `slide`, `tilt`, `fillet`, `chamfer`, or auto-classified `dragVector`), supporting `propagation: "tangent-chain" | "face-loop"`, G2 fillets, and `autoReblend: true` to preserve adjacent blends automatically.
+- **`move_face`**: Push/pull planar faces along their normal (`distance`) or translate faces (`offset: [dx, dy, dz]`).
+- **`resize_cylinder`**: Resize cylindrical hole or boss faces directly to a new exact `radius` in mm.
+- **`skill_reference`**: Call with no `topic` (or `{ "topic": "index" }`) to list modular domain skills and load targeted modeling, drawing, CAE, or sheet-metal rules on demand.
+
+```json
+// Inspect upstream feature provenance for a clicked face
+{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"inspect_entity_provenance","arguments":{"face":"n1.top"}}}
+
+// Instant3D in-place upstream edit (+4 mm height without growing history)
+{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"edit_upstream_feature","arguments":{"face":"n1.top","delta":4}}}
+
+// Direct edge fillet along tangent chain with automatic adjacent re-blending
+{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"move_edge","arguments":{"edge":"n1.side0|n1.top","mode":"fillet","radius":3,"propagation":"tangent-chain","autoReblend":true}}}
+
+// Direct planar face push/pull (+5 mm) and cylindrical bore resize (R=8 mm)
+{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"move_face","arguments":{"faces":["n1.side1"],"distance":5}}}
+{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"resize_cylinder","arguments":{"faces":["n2.side0"],"radius":8}}}
+```
 
 ### End-to-End JSON-RPC 2.0 Session Example
 
@@ -283,6 +311,8 @@ When a user clicks a face, edge, or body in CAD Studio while the bridge is activ
 
 ## Related Guides
 
+- [SDK Quickstart & Killer Starters](/guide/starters)
+- [SDK Master Roadmap (v0.1.0 → v1.0.0 GA)](/guide/roadmap)
 - [cad-mcp and cad-cli Reference](/agent/cli)
 - [Desktop App (Tauri v2) & Unified AI Model Router](/guide/desktop-app)
 - [CAD Cloud, Remote MCP & ChatGPT Apps SDK](/guide/cloud-remote-mcp)

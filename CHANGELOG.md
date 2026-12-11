@@ -4,6 +4,32 @@ All notable changes to the `@barocss/*` CAD SDK family and workspace are documen
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as detailed in [`VERSIONING.md`](VERSIONING.md).
 
+## [0.3.0-beta.1] - 2026-12-12
+
+Pre-release snapshot across all **13 publishable MIT SDK packages** ([`barocss/cad` `v0.3.0-beta.1`](https://github.com/barocss/cad/releases/tag/v0.3.0-beta.1), 35+ merged PRs `#3370`–`#3405`) delivering Wave 9 Plasticity-style smooth overflow, Layer 2 Direct Manipulation & Instant3D provenance, selective 2D/3D edge extrusion, curved Break Views, multi-cylinder Pipe Manifold Shell, `<2 ms` dense Ellipse Shell, External FEA/CFD solver bridges, ISO 10303-242 semantic PMI, and 56 EN/AISC structural frame profiles.
+
+### Added
+
+- **Wave 9 Plasticity-Style Smooth Overflow (`#3399`, `#3401`)**: Added `overflow?: 'auto' | 'none'` on `Fillet` and `Chamfer` (`@barocss/cad`, `@barocss/cad-model`) to smoothly consume narrow adjacent planar strips or prior bevels instead of failing on leg overflow.
+- **Layer 2 Direct Manipulation & Instant3D (`#3395`, `#3398`)**:
+  - `@barocss/cad` kernel `classifyEdgeDrag`, `directMoveEdges`, and exact conical frustum direct modeling.
+  - `@barocss/cad-model/engine`: `directMoveEdge`, `directMoveFace`, `directResizeCylinder`, `resolveEntityProvenance`, and `applyInstant3dEdit` (in-place upstream feature/parameter editing without growing history).
+  - `@barocss/cad-cli` MCP server expanded to **29 structured JSON-RPC 2.0 tools**, adding 5 direct-manipulation tools (`move_edge`, `move_face`, `resize_cylinder`, `inspect_entity_provenance`, `edit_upstream_feature`), 4 CAE tools (`analyze_fea`, `analyze_thermal`, `analyze_dfm`, `analyze_tolerance`), modular domain `skill_reference`, and `--step-log <file.jsonl>` audit logging (`#3373`, `#3384`, `#3390`, `#3398`).
+- **Selective 2D Sketch Edge Extrude & Direct 3D Body Edge `surface-extrude` (`#3400`)**: Added `edgeIndices` support on sketch/surface extrusions and direct 3D body-edge `surface-extrude` (`parent` + `edges` + `directionAxis` / `referenceFace`).
+- **Curved-Edge Break Views & Drawing Polish (`#3396`, `#3403`)**:
+  - Added `@barocss/cad-projection/break-view` (`applyBreakView`, `applyBreakViewToDocument`) clipping lines, exact affine arcs/ellipses, polylines, and vector fills with ISO 128-24 `'zigzag'`, `'curved'`, and `'straight'` break lines for SVG, Vector PDF, and Layered DXF.
+  - Added single-view beside-title-block auto-scale and `point-to-line` / `circle-to-circle` engineering dimensions.
+- **Pipe Manifold Shell & `<2 ms` Dense Ellipse Shell (`#3404`)**: Multi-cylinder manifold shelling for `Cyl+Cyl` tees, crosses, and Y-junctions; compact open-Bézier wall representation delivering `<2 ms` shelling on 192-arc dense ellipses.
+- **External FEA/CFD Bridges, ISO 10303-242 PMI & 56 EN/AISC Frames (`#3388`, `#3390`, `#3394`)**:
+  - External FEA/CFD solver bridge SPI, deterministic design sweep / Pareto DoE, midsurface L/T/X joint analysis, and 3D modal & linear buckling FEA (`@barocss/cad-cae`).
+  - ISO 10303-242 semantic PMI / GD&T roundtrip and vector PDF GD&T rendering (`@barocss/cad`, `@barocss/cad-projection`).
+  - 56 standard EN/AISC structural frame profiles + CSV/JSON cut-list export (`@barocss/cad-frames`), anchored standard parts (`@barocss/cad-parts`), per-bend inner radius sheet recognition (`@barocss/cad-sheet`), and 41 analytical physics oracles (`@barocss/physics`, `#3381`).
+- **API & DX Polish (`#3370`, `#3372`, `#3376`, `#3392`)**: Stable `@barocss/cad/plugin` SPI (retiring `./internal/part-kernel`), `@barocss/cad-interop` subpath consolidation (`62 → 10`), `sanitizeExportFileStem`, WebGL2/2D/SVG universal fallback in `@barocss/viewer`, `<DrawingSheet />` + `useCadExport` + App Router SSR safety in `@barocss/cad-react`, and tree-shaking bundle diet (`-99.8%` unused code reduction).
+
+### Fixed & Performance
+
+- **Kernel Matrix Hardening (`#3386`, `#3401`, `#3402`, `#3404`)**: `5.3×` Boolean speedup via multi-tool batching and 2D BVH acceleration; `33 → 0` Invalid B-Rep errors; `3 → 0` kernel hangs; `-91%` SDK command false positives; thin-wall shelled fillet/chamfer default radius clamping (`< t/2`).
+
 ## [0.2.0] - 2026-12-11
 
 Expanded the MIT SDK family from 11 to **13 publishable packages** (restoring `@barocss/cad-model` and `@barocss/cad-cli`), shipped pure-TypeScript vector PDF and layered 2D DXF drawing exports, added a non-blocking Web Worker RPC layer, and hardened IGES 5.3 and surfacing geometry (`barocss/cad` [`v0.2.0`](https://github.com/barocss/cad/releases/tag/v0.2.0)).

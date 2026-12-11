@@ -30,8 +30,6 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: pnpm/action-setup@v4
         with:
           version: 9.15.4
@@ -42,27 +40,13 @@ jobs:
       - run: pnpm install
       - name: Verify docs links, standalone snapshots & /llms*.txt
         run: pnpm check:docs
-      - name: Resolve VitePress base & site origin
-        shell: bash
-        run: |
-          raw_base="${{ steps.pages.outputs.base_path }}"
-          if [ -z "$raw_base" ] || [ "$raw_base" = "/" ]; then
-            site_base="/"
-          else
-            trimmed="${raw_base#/}"
-            trimmed="${trimmed%/}"
-            site_base="/${trimmed}/"
-          fi
-          site_origin="${{ steps.pages.outputs.origin }}"
-          if [ -z "$site_origin" ]; then
-            site_origin="https://${{ github.repository_owner }}.github.io"
-          fi
-          echo "VITEPRESS_BASE=${site_base}" >> "$GITHUB_ENV"
-          echo "SITE_ORIGIN=${site_origin}" >> "$GITHUB_ENV"
       - name: Build VitePress documentation site
+        env:
+          VITEPRESS_BASE: /
+          SITE_ORIGIN: https://cad.barocss.com
         run: pnpm build
-      - name: Regenerate base-prefixed /llms*.txt into dist
-        run: node scripts/generate-llms.mjs --base "$VITEPRESS_BASE" --out-dir docs/.vitepress/dist
+      - name: Regenerate root-prefixed /llms*.txt into dist
+        run: node scripts/generate-llms.mjs --base / --out-dir docs/.vitepress/dist
       - name: Disable Jekyll processing
         run: touch docs/.vitepress/dist/.nojekyll
       - name: Upload Pages artifact

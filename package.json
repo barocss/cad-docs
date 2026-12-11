@@ -1,6 +1,6 @@
 {
   "name": "@barocss/cad-docs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -16,9 +16,11 @@
     "generate:llms": "node scripts/generate-llms.mjs"
   },
   "dependencies": {
-    "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-0.1.0.tgz",
-    "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-projection-0.1.0.tgz",
-    "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-react-0.1.0.tgz"
+    "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-0.2.0.tgz",
+    "@barocss/cad-cli": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cli-0.2.0.tgz",
+    "@barocss/cad-model": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-model-0.2.0.tgz",
+    "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-projection-0.2.0.tgz",
+    "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-react-0.2.0.tgz"
   },
   "devDependencies": {
     "@lezer/markdown": "^1.6.3",
@@ -26,17 +28,19 @@
   },
   "pnpm": {
     "overrides": {
-      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-0.1.0.tgz",
-      "@barocss/cad-frames": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-frames-0.1.0.tgz",
-      "@barocss/cad-sheet": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-sheet-0.1.0.tgz",
-      "@barocss/cad-parts": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-parts-0.1.0.tgz",
-      "@barocss/cad-cae": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-cae-0.1.0.tgz",
-      "@barocss/cad-interop": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-interop-0.1.0.tgz",
-      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-projection-0.1.0.tgz",
-      "@barocss/physics": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-physics-0.1.0.tgz",
-      "@barocss/gpu": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-gpu-0.1.0.tgz",
-      "@barocss/viewer": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-viewer-0.1.0.tgz",
-      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-react-0.1.0.tgz"
+      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-0.2.0.tgz",
+      "@barocss/cad-frames": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-frames-0.2.0.tgz",
+      "@barocss/cad-sheet": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-sheet-0.2.0.tgz",
+      "@barocss/cad-parts": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-parts-0.2.0.tgz",
+      "@barocss/cad-cae": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cae-0.2.0.tgz",
+      "@barocss/cad-interop": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-interop-0.2.0.tgz",
+      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-projection-0.2.0.tgz",
+      "@barocss/physics": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-physics-0.2.0.tgz",
+      "@barocss/gpu": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-gpu-0.2.0.tgz",
+      "@barocss/viewer": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-viewer-0.2.0.tgz",
+      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-react-0.2.0.tgz",
+      "@barocss/cad-model": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-model-0.2.0.tgz",
+      "@barocss/cad-cli": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cli-0.2.0.tgz"
     }
   }
 }

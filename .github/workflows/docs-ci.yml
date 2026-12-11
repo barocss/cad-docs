@@ -1,0 +1,38 @@
+name: Docs CI & SDK Release Sync
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  repository_dispatch:
+    types: [sdk-released]
+  workflow_dispatch:
+    inputs:
+      sdk_version:
+        description: 'Optional @barocss/* SDK version to verify against (e.g. 0.1.0)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  verify-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install
+      - name: Verify docs links, standalone snapshots & /llms*.txt
+        run: pnpm check:docs
+      - name: Build VitePress documentation site
+        run: pnpm build

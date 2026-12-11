@@ -4,6 +4,24 @@ All notable changes to the `@barocss/*` CAD SDK family and workspace are documen
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as detailed in [`VERSIONING.md`](VERSIONING.md).
 
+## [0.3.0-beta.2] - 2026-12-12
+
+Complete **6-Pillar SDK Master Queue** pre-release snapshot across all **13 publishable MIT SDK packages** ([`barocss/cad` `v0.3.0-beta.2`](https://github.com/barocss/cad/releases/tag/v0.3.0-beta.2), PRs `#3406`–`#3421`) plus Waves 12–15 kernel deepening.
+
+### Added — 6-Pillar SDK Master Queue
+
+1. **Fluent Topology Selector DSL (`#3414`, `@barocss/cad/api`)**: Declarative B-Rep queries `.faces().top()`, `.bores()`, `.edges().convex()`, `.concave()`, `.sharedBy(faceA, faceB)`, and `.tangentChain()` eliminating brittle index-based face/edge references.
+2. **Parametric Assembly Constraint Solver (`#3415`, `#3421`, `@barocss/cad/assembly`)**: `createAssembly`, 6 mechanical mates (`rigid`, `coincident`, `concentric`, `distance`, `revolute`, `slider`), `solveAssembly`, `checkAssemblyInterference`, `measureMinClearance`, `generateAssemblyBom` (`indented` / `flat` / `per-parent` `#30863`), `computeExplodedTransforms`, and `exportSolvedAssemblyStep` (STEP AP242).
+3. **1-Call Manufacturing DFM & Quote (`#3416`, `@barocss/cad-cae/dfm`)**: `analyzeDfm(brepOrPart, { process, material, quantity })` across **6 manufacturing processes** (`cnc-3axis`, `cnc-5axis`, `injection-mold`, `sheet-metal`, `fdm-3dp`, `sla-3dp`) returning actionable `findings`, `metrics`, and itemized `1 / 10 / 100` quantity quote tiers.
+4. **Production 2D Engineering Drawings (`#3408`, `#3417`, `@barocss/cad-projection`)**: Magnified Detail Views (`createDetailView`), `#30863` BOM + non-overlapping circular Balloons (`layoutDrawingBalloons`), ISO 128 Section Hatching with inner holes (`generateSectionHatchSegments`), configurable `dimensionTextHeightMm` (`[1, 50]`), flexible `parseDrawingScale`, dome/sphere apex silhouette extrema, and 1:1 sheet SVG parity (`renderDrawingSheetSvg`).
+5. **Three.js & React Three Fiber Zero-Boilerplate Bridge (`#3418`, `@barocss/cad-interop/three`)**: `buildThreeCadGroup`, leak-free `updateThreeCadGroup`, `disposeThreeCadGroup`, O(log N) `resolveThreeFaceHit` / `resolveThreeEdgeHit`, zero-allocation `highlightThreeFace`, and zero-hard-dependency `createR3fCadBinding`.
+6. **Enterprise Assurance (`#3419`)**: **10,000-seed** deterministic kernel fuzzer (`fuzz:kernel`) with STEP crash fixes, plus **12/12 Cloudflare Workers / Edge** runtime sandbox verification (`check:edge-runtime`).
+
+### Added — Waves 12–15 & CLI/React Parity
+
+- **30-Tool MCP & React `<DrawingSheet breakView />` (`#3407`)**: Added `export_drawing` MCP tool (SVG/PDF/DXF with `breakView`), wired `overflow: 'auto'` into `feature_add` fillet/chamfer, and added `breakView` prop on `@barocss/cad-react`'s `<DrawingSheet />`.
+- **Kernel Waves 12–15 (`#3406`, `#3409`, `#3410`, `#3412`, `#3413`)**: IGES open surface/sheet roundtrip, O(1) scoped assembly anchor/face lookup, `@barocss/cad/plugin` `hostUi` metadata, 3+ rail single-wall loft continuity, exact analytic closed sweeps, scaled ellipsoid shell, 3D arc-corner pipes, cone chamfer, drafted ellipse & macro 5 m shells, and Attached Rib TNP preservation.
+
 ## [0.3.0-beta.1] - 2026-12-12
 
 Pre-release snapshot across all **13 publishable MIT SDK packages** ([`barocss/cad` `v0.3.0-beta.1`](https://github.com/barocss/cad/releases/tag/v0.3.0-beta.1), 35+ merged PRs `#3370`–`#3405`) delivering Wave 9 Plasticity-style smooth overflow, Layer 2 Direct Manipulation & Instant3D provenance, selective 2D/3D edge extrusion, curved Break Views, multi-cylinder Pipe Manifold Shell, `<2 ms` dense Ellipse Shell, External FEA/CFD solver bridges, ISO 10303-242 semantic PMI, and 56 EN/AISC structural frame profiles.

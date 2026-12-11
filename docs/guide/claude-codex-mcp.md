@@ -228,27 +228,28 @@ When a user clicks a face, edge, or body in CAD Studio while the bridge is activ
 
 ## 4. Complete Structured MCP Tool Catalog (`barocss-cad mcp`)
 
-`barocss-cad mcp --structured` (`@barocss/cad-cli` `v0.3.0-beta.1`) exposes **29 strongly typed JSON-RPC 2.0 tools** (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`, with optional `--step-log <file.jsonl>` audit logging):
+`barocss-cad mcp --structured` (`@barocss/cad-cli` `v0.3.0-beta.2`) exposes **30 strongly typed JSON-RPC 2.0 tools** (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`, with optional `--step-log <file.jsonl>` audit logging):
 
 | Group | Tools |
 | :--- | :--- |
 | **Workspace, Skills & Live Studio** | `workspace_list`, `studio_selection`, `doc_create`, `doc_open`, `doc_save`, `skill_reference` |
-| **Parametric Modeling** | `parameter_set`, `feature_add`, `feature_modify`, `commands_schemas` |
-| **Direct Manipulation & Instant3D (`v0.3.0-beta.1`)** | `move_edge`, `move_face`, `resize_cylinder`, `inspect_entity_provenance`, `edit_upstream_feature` |
+| **Parametric Modeling** | `parameter_set`, `feature_add` (incl. `overflow: "auto"` on fillet/chamfer), `feature_modify`, `commands_schemas` |
+| **Direct Manipulation & Instant3D** | `move_edge`, `move_face`, `resize_cylinder`, `inspect_entity_provenance`, `edit_upstream_feature` |
 | **CAE & Engineering Analysis** | `analyze_fea`, `analyze_thermal`, `analyze_dfm`, `analyze_tolerance` |
 | **Scripts & Reproducibility** | `export_script`, `replay_script` |
 | **Verification & Visual QA** | `check`, `export_snapshot`, `render_preview`, `compare_picture` |
-| **CAD & Manufacturing I/O** | `import_step`, `export_step`, `export_stl`, `export_asset` |
+| **CAD & Manufacturing I/O** | `import_step`, `export_step`, `export_stl`, `export_asset`, `export_drawing` (SVG/PDF/DXF + `breakView`) |
 
-### Direct Manipulation & Instant3D MCP Workflow (`v0.3.0-beta.1`)
+### Direct Manipulation, Overflow & Drawing Export MCP Workflow (`v0.3.0-beta.2`)
 
-When modifying an existing face, edge, or cylindrical bore/boss directly (without rebuilding the feature tree from scratch):
+When modifying an existing face, edge, or cylindrical bore/boss directly or exporting 2D drawing sheets:
 
 - **`inspect_entity_provenance`**: Pass `{ "face": "n1.top" }` or `{ "edge": "n1.side0|n1.top" }` (optionally with `dragVector`) to trace which upstream feature/parameter created that 3D entity and preview drag classification (`fillet`, `chamfer`, `slide-face`, `tilt-face`, `maxSafeDistance`).
 - **`edit_upstream_feature`**: Mutate an upstream extrude height, sketch dimension, hole radius, fillet/chamfer size, or shell wall thickness **in place** without appending history nodes (`{ "face": "n1.top", "delta": 4 }` or `{ "nodeIndex": 1, "path": ["height"], "value": 24 }`).
 - **`move_edge`**: Commit an undoable `direct-move-edge` node (`translate`, `slide`, `tilt`, `fillet`, `chamfer`, or auto-classified `dragVector`), supporting `propagation: "tangent-chain" | "face-loop"`, G2 fillets, and `autoReblend: true` to preserve adjacent blends automatically.
-- **`move_face`**: Push/pull planar faces along their normal (`distance`) or translate faces (`offset: [dx, dy, dz]`).
-- **`resize_cylinder`**: Resize cylindrical hole or boss faces directly to a new exact `radius` in mm.
+- **`move_face`** / **`resize_cylinder`**: Push/pull planar faces along their normal (`distance`), translate faces (`offset: [dx, dy, dz]`), or resize cylindrical holes/bosses directly to an exact `radius` in mm.
+- **`feature_add` with `overflow: "auto"`**: Apply smooth face-consumption overflow on `fillet` and `chamfer` nodes so blends consume narrow adjacent strips or prior bevels cleanly.
+- **`export_drawing`**: Export 2D HLR engineering drawing sheets to `svg`, `pdf`, or `dxf` with `view`, `fourViews`, `sheetSize`, `orientation`, `hiddenLines`, and optional curved/zigzag `breakView` options.
 - **`skill_reference`**: Call with no `topic` (or `{ "topic": "index" }`) to list modular domain skills and load targeted modeling, drawing, CAE, or sheet-metal rules on demand.
 
 ```json
@@ -261,9 +262,9 @@ When modifying an existing face, edge, or cylindrical bore/boss directly (withou
 // Direct edge fillet along tangent chain with automatic adjacent re-blending
 {"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"move_edge","arguments":{"edge":"n1.side0|n1.top","mode":"fillet","radius":3,"propagation":"tangent-chain","autoReblend":true}}}
 
-// Direct planar face push/pull (+5 mm) and cylindrical bore resize (R=8 mm)
-{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"move_face","arguments":{"faces":["n1.side1"],"distance":5}}}
-{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"resize_cylinder","arguments":{"faces":["n2.side0"],"radius":8}}}
+// Smooth overflow fillet via feature_add + Break View Vector PDF via export_drawing
+{"jsonrpc":"2.0","id":13,"method":"tools/call","params":{"name":"feature_add","arguments":{"features":[{"kind":"fillet","parent":{"node":1,"side":"solid"},"edges":["n1.side0|n1.top"],"radius":5,"overflow":"auto"}]}}}
+{"jsonrpc":"2.0","id":14,"method":"tools/call","params":{"name":"export_drawing","arguments":{"format":"pdf","out":"/tmp/shaft-sheet.pdf","fourViews":true,"sheetSize":"A3","breakView":{"orientation":"vertical","start":60,"end":220,"gap":10,"style":"curved"}}}}
 ```
 
 ### End-to-End JSON-RPC 2.0 Session Example

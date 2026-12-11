@@ -9,7 +9,7 @@ export const sidebar = [
       { text: 'Hardware showcase', link: '/showcase/', lane: 'outer' },
       { text: 'Compare CAD tools', link: '/compare/', lane: 'outer' },
       { text: 'Getting started', link: '/guide/getting-started', lane: 'outer' },
-      { text: 'SDK v0.1.0 Quickstart & Starters', link: '/guide/starters', lane: 'outer' },
+      { text: 'SDK v0.2.0 Quickstart & Starters', link: '/guide/starters', lane: 'outer' },
       { text: 'SDK Master Roadmap (v0.1 → v1.0)', link: '/guide/roadmap', lane: 'outer' },
       { text: 'Claude Code, Codex & Live MCP', link: '/guide/claude-codex-mcp', lane: 'outer' },
       { text: 'Desktop App (Tauri v2) & Model Router', link: '/guide/desktop-app', lane: 'outer' },

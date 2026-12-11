@@ -75,7 +75,7 @@ const topNav: DefaultTheme.NavItem[] = [
       {
         text: 'Core TypeScript Libraries',
         items: [
-          { text: 'SDK v0.1.0 Quickstart & Starters', link: '/guide/starters' },
+          { text: 'SDK v0.2.0 Quickstart & Starters', link: '/guide/starters' },
           { text: 'SDK Master Roadmap (v0.1 → v1.0)', link: '/guide/roadmap' },
           { text: 'CAD Kernel (@barocss/cad)', link: '/packages/cad/' },
           { text: 'Object API Facade', link: '/packages/api' },

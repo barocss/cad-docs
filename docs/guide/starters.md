@@ -1,38 +1,50 @@
 ---
-title: SDK v0.1.0 Quickstart & Killer Starters
-description: 1-line install for @barocss/cad@0.1.0 (zero WASM), empirical kernel benchmark scorecard, and full walkthroughs for the 3 MIT starter kits (React Product Configurator, DXF CNC Quoter, and AI Code-to-STEP Loop).
+title: SDK v0.2.0 Quickstart & Killer Starters
+description: 1-line install for @barocss/cad@0.2.0 (13 MIT packages, zero WASM), vector PDF & layered 2D DXF exports, non-blocking /worker RPC, barocss-cad CLI/MCP, empirical benchmarks, and 3 Killer Starter Kits.
 ---
 
-# SDK v0.1.0 Quickstart & Killer Starters
+# SDK v0.2.0 Quickstart & Killer Starters
 
-Ship deterministic 3D B-Rep modeling, exact 2D hidden-line drawings, and ISO 10303 STEP AP242 export in Node.js, browsers, and edge workers — in **100% pure TypeScript ESM with zero WebAssembly**.
+Ship deterministic 3D B-Rep modeling, exact 2D hidden-line drawings (**SVG, PNG, Vector PDF, and Layered 2D DXF**), and ISO 10303 STEP AP242 export in Node.js, browsers, and edge workers — in **100% pure TypeScript ESM with zero WebAssembly**.
 
-All **11 MIT `@barocss/*` SDK packages** share lockstep version `0.1.0` ([Versioning & Release Policy](https://github.com/barocss/cad-docs/blob/main/VERSIONING.md) · [Changelog](https://github.com/barocss/cad-docs/blob/main/CHANGELOG.md)).
+All **13 MIT `@barocss/*` SDK packages** share lockstep version `0.2.0` ([`v0.2.0` Release](https://github.com/barocss/cad/releases/tag/v0.2.0) · [Changelog](https://github.com/barocss/cad-docs/blob/main/CHANGELOG.md) · [SDK Master Roadmap](/guide/roadmap)).
 
-## 1. One-Line Install (`@barocss/cad@0.1.0`)
+## 1. One-Line Install (`@barocss/cad@0.2.0`)
 
-Install the core kernel, 2D HLR projection engine, and React/JSX CAD DSL directly from npm or pin the signed `v0.1.0` GitHub Release tarballs:
+Install the core kernel, 2D HLR projection engine (with `/pdf` & `/dxf`), React/JSX DSL, `.bcad` document model, and CLI/MCP server directly or pin the `v0.2.0` GitHub Release tarballs:
 
 ::: code-group
 
-```bash [npm / pnpm (v0.1.0)]
-npm install @barocss/cad@0.1.0 @barocss/cad-projection@0.1.0 @barocss/cad-react@0.1.0
+```bash [npm / pnpm (v0.2.0)]
+npm install @barocss/cad@0.2.0 @barocss/cad-projection@0.2.0 @barocss/cad-react@0.2.0 @barocss/cad-model@0.2.0 @barocss/cad-cli@0.2.0
 ```
 
-```bash [GitHub Release Tarballs (v0.1.0)]
+```bash [GitHub Release Tarballs (v0.2.0)]
 npm install \
-  https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-0.1.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-projection-0.1.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-react-0.1.0.tgz
+  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-0.2.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-projection-0.2.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-react-0.2.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-model-0.2.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cli-0.2.0.tgz
 ```
 
-```json [pnpm.overrides (Tarball Pinning)]
+```json [pnpm.overrides (All 13 MIT Tarballs)]
 {
   "pnpm": {
     "overrides": {
-      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-0.1.0.tgz",
-      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-projection-0.1.0.tgz",
-      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.1.0/barocss-cad-react-0.1.0.tgz"
+      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-0.2.0.tgz",
+      "@barocss/cad-frames": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-frames-0.2.0.tgz",
+      "@barocss/cad-sheet": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-sheet-0.2.0.tgz",
+      "@barocss/cad-parts": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-parts-0.2.0.tgz",
+      "@barocss/cad-cae": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cae-0.2.0.tgz",
+      "@barocss/cad-interop": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-interop-0.2.0.tgz",
+      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-projection-0.2.0.tgz",
+      "@barocss/physics": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-physics-0.2.0.tgz",
+      "@barocss/gpu": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-gpu-0.2.0.tgz",
+      "@barocss/viewer": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-viewer-0.2.0.tgz",
+      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-react-0.2.0.tgz",
+      "@barocss/cad-model": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-model-0.2.0.tgz",
+      "@barocss/cad-cli": "https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cli-0.2.0.tgz"
     }
   }
 }
@@ -65,7 +77,72 @@ const step = exportStep(brep, { name: 'QuickstartFlange', schema: 'AP242' });
 const svg = renderSvg(projectFourViews([brep], { hidden: true }), { width: 720, height: 480, hidden: true });
 ```
 
-## 2. Verified Kernel Benchmark Scorecard (`v0.1.0`)
+## 2. New in `v0.2.0` — PDF/DXF Sheets, Worker RPC & CLI/MCP
+
+::: code-group
+
+```ts [Vector PDF Sheet (@barocss/cad-projection/pdf)]
+import { projectFourViews } from '@barocss/cad-projection';
+import { renderPdf, renderPdfBytes } from '@barocss/cad-projection/pdf';
+
+const drawing = projectFourViews([brep], { hidden: true });
+const pdf = renderPdf(drawing, {
+  sheet: 'A3',
+  projectionAngle: 'third-angle',
+  titleBlock: {
+    title: 'Mounting Flange',
+    partNumber: 'BR-020-A',
+    material: 'Al 6061-T6',
+    massGrams: mass.mass,
+    organization: 'BaroCSS Robotics',
+  },
+});
+// pdf.bytes is a deterministic PDF 1.4 Uint8Array (or call renderPdfBytes(drawing, ...))
+```
+
+```ts [Layered 2D DXF (@barocss/cad-projection/dxf)]
+import { projectFourViews } from '@barocss/cad-projection';
+import { exportDrawingDxf } from '@barocss/cad-projection/dxf';
+
+const drawing = projectFourViews([brep], { hidden: true });
+const dxf = exportDrawingDxf(drawing, {
+  version: 'AC1015', // or 'AC1009' for DXF R12
+  mode: 'sheet',     // or 'model' for 1:1 CNC/CAM profile export
+  sheet: 'A3',
+  titleBlock: { title: 'Mounting Flange', partNumber: 'BR-020-A' },
+});
+// dxf.text emits VISIBLE, HIDDEN, CENTER, DIM, SECTION_HATCH & BORDER layers
+```
+
+```ts [Non-Blocking Worker RPC (@barocss/cad/worker)]
+import { createCadWorkerClient, createCadWorkerHandler } from '@barocss/cad/worker';
+
+// Inside Web Worker / MessagePort / Node worker_threads:
+// createCadWorkerHandler(self);
+
+const client = createCadWorkerClient(worker, { defaultTimeoutMs: 10_000 });
+const controller = new AbortController();
+
+const snapshot = await client.evaluatePart(flange.doc, {
+  signal: controller.signal,
+  onProgress: p => console.log(p.phase, p.completed, p.total),
+});
+const step = await client.exportStep(outputOf(snapshot, flange.bodies()[0]).brep, {
+  stepOptions: { name: 'QuickstartFlange', schema: 'AP242' },
+});
+```
+
+```bash [CLI & Structured MCP (@barocss/cad-cli)]
+# Register the official barocss-cad SKILL.md + MCP server for Claude Code & Codex
+npx @barocss/cad-cli@0.2.0 init --client claude,codex
+
+# Or launch the structured stdio JSON-RPC 2.0 MCP server directly
+npx @barocss/cad-cli@0.2.0 mcp --structured --workspace ./parts
+```
+
+:::
+
+## 3. Verified Kernel Benchmark Scorecard
 
 Measured on Apple M3 Max (Node.js v22.19.0) and recorded in [`BENCHMARKS.md`](https://github.com/barocss/cad-docs/blob/main/BENCHMARKS.md) — **zero WASM payload**, **3,446 KB** unpacked `@barocss/cad` tarball, **sub-50 ms** cold start:
 
@@ -80,9 +157,9 @@ Measured on Apple M3 Max (Node.js v22.19.0) and recorded in [`BENCHMARKS.md`](ht
 | **DXF Parse → 3D B-Rep Extrude** (`dxf-import-extrude`, 6 holes) | — | **13.5 ms** (20 faces) | PASS |
 | **Curved 2D HLR Projection** (`hidden-lines-tee60`) | — | **42.8 ms** (21 faces) | PASS |
 
-## 3. Three Killer Starters (`starters/`)
+## 4. Three Killer Starters (`starters/`)
 
-Every starter lives in [`starters/`](https://github.com/barocss/cad-docs/tree/main/starters) using only the public MIT `@barocss/*` `0.1.0` SDKs:
+Every starter lives in [`starters/`](https://github.com/barocss/cad-docs/tree/main/starters) using only the public MIT `@barocss/*` SDKs:
 
 | Starter | Use Case | Packages | Key Output |
 | --- | --- | --- | --- |
@@ -157,14 +234,16 @@ node cli.mjs --out ./agent-out
 3. When a rule fails — as demonstrated in `defaultCandidateGenerator`, where Attempt 1 picks an oversized center bore — returns structured actionable feedback (for example, `Minimum radial wall violation: ...`) so the agent repairs its parameters on Attempt 2.
 4. Once all gates pass, emits `ai-verified-bracket.step` (`exportStep`) and `ai-verified-bracket-4view.svg` (`projectFourViews` + `renderSvg`) for automated VLM or human inspection.
 
-## 4. Complete `v0.1.0` MIT SDK Inventory (11 Packages)
+## 5. Complete `v0.2.0` MIT SDK Inventory (13 Packages)
 
 | Package | Role | Docs |
 | --- | --- | --- |
-| `@barocss/cad` | Pure-TS B-Rep & NURBS kernel, Booleans, fillets, STEP/IGES/STL/DXF I/O | [CAD Kernel](/packages/cad/) |
-| `@barocss/cad-projection` | Headless 2D HLR vector SVG & CPU PNG technical drawing projection | [CAD Projection](/packages/cad-projection/) |
+| `@barocss/cad` | Pure-TS B-Rep & NURBS kernel, Booleans, fillets, STEP/IGES/STL/DXF I/O, `/worker` RPC | [CAD Kernel](/packages/cad/) |
+| `@barocss/cad-projection` | Headless 2D HLR SVG, PNG, `/pdf` vector sheets & `/dxf` layered 2D drawings | [CAD Projection](/packages/cad-projection/) |
 | `@barocss/cad-react` | Declarative JSX CAD DSL (`/dsl`) & `<CadViewport />` / `<CadDrawing />` (`/sdk`) | [CAD React](/packages/cad-react/) · [SDK](/packages/cad-react/sdk) |
 | `@barocss/cad-interop` | Three.js, Babylon.js, Pixi3D adapters, GLB codecs, KiCad PCB & STEP healing | [CAD Interop](/packages/cad-interop/) |
+| `@barocss/cad-model` | Parametric `.bcad` document model, sketch constraints, assemblies, drawings & robotics | [CAD Model](/packages/cad-model/) |
+| `@barocss/cad-cli` | Headless `barocss-cad` CLI & structured stdio JSON-RPC 2.0 MCP server | [CLI & MCP](/agent/cli) |
 | `@barocss/cad-frames` | Structural frames, weldments, standard section tables, gussets & cut lists | [Frames](/studio/frames) |
 | `@barocss/cad-sheet` | Sheet-metal flanges/hems/jogs, K-factor flat DXF unfolding & nesting | [Sheet Metal](/how/sheet-metal) |
 | `@barocss/cad-parts` | Gears, shafts, bearings, springs, cams, hardware & ISO 286 fits | [Mechanical Parts](/studio/modeling/mechanical-parts) |
@@ -175,6 +254,6 @@ node cli.mjs --out ./agent-out
 
 ## Next Steps
 
+- Track upcoming `v0.3.0` → `v1.0.0 GA` milestones on the [SDK Master Roadmap](/guide/roadmap).
 - Explore the [Object API Facade (`/packages/api`)](/packages/api) and [CAD Kernel Modeling API](/packages/cad/modeling).
 - Review [B-rep, robustness and refusals](/packages/cad/robustness) and [Refusal codes](/reference/refusals).
-- Ready to host docs or embeds yourself? See [Embedding & Self-Hosting](/guide/embedding).

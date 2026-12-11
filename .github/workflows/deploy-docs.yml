@@ -43,7 +43,7 @@ jobs:
       - name: Build VitePress documentation site
         env:
           VITEPRESS_BASE: /
-          SITE_ORIGIN: https://cad.barocss.com
+          SITE_ORIGIN: https://cad-docs.barocss.com
         run: pnpm build
       - name: Regenerate root-prefixed /llms*.txt into dist
         run: node scripts/generate-llms.mjs --base / --out-dir docs/.vitepress/dist

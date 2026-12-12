@@ -1,0 +1,101 @@
+name: Sync SDK Release
+
+on:
+  repository_dispatch:
+    types: [sdk-released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'barocss/cad GitHub Release tag to sync (e.g. v0.3.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-sdk-release-${{ github.event.inputs.tag || github.event.client_payload.tag || github.event.client_payload.version || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  sync-sdk-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Resolve release tag
+        id: meta
+        shell: bash
+        run: |
+          raw="${{ github.event.inputs.tag || github.event.client_payload.tag || github.event.client_payload.version }}"
+          raw="$(echo "$raw" | xargs)"
+          if [ -z "$raw" ]; then
+            echo "::error::Missing release tag in workflow_dispatch input or repository_dispatch client_payload."
+            exit 1
+          fi
+          if [[ "$raw" != v* ]]; then
+            tag="v${raw}"
+          else
+            tag="$raw"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "branch=chore/sync-sdk-${tag}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install baseline dependencies
+        run: pnpm install
+
+      - name: Sync 13 SDK tarballs, regenerate docs snapshots & verify build
+        run: node scripts/sync-sdk-release.mjs --tag "${{ steps.meta.outputs.tag }}"
+
+      - name: Open or update automated sync PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+          SYNC_BRANCH: ${{ steps.meta.outputs.branch }}
+        shell: bash
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Docs repository is already up to date with ${RELEASE_TAG}."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$SYNC_BRANCH"
+          git add package.json pnpm-lock.yaml docs/reference/_refusals.md docs/agent/_tools.md docs/public/llms*.txt
+          git commit -m "docs: sync SDK ${RELEASE_TAG}"
+          git push --force-with-lease origin "$SYNC_BRANCH"
+
+          existing_pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$SYNC_BRANCH" --state open --json number --jq '.[0].number // ""')"
+          pr_title="docs: sync SDK ${RELEASE_TAG}"
+          pr_body="$(cat <<EOF
+          ## Automated SDK Release Sync (\`${RELEASE_TAG}\`)
+
+          Synchronizes \`barocss/cad-docs\` with [\`barocss/cad\` \`${RELEASE_TAG}\`](https://github.com/barocss/cad/releases/tag/${RELEASE_TAG}):
+          - Updated all **13 MIT \`@barocss/*\`** GitHub Release tarball URLs in \`package.json\` (\`dependencies\` + \`pnpm.overrides\`) and refreshed \`pnpm-lock.yaml\`
+          - Regenerated \`docs/reference/_refusals.md\` and \`docs/agent/_tools.md\` from \`barocss/cad@${RELEASE_TAG}\`
+          - Regenerated \`docs/public/llms*.txt\`
+          - Verified \`pnpm check:docs\` and \`pnpm build\` (0 errors)
+          EOF
+          )"
+
+          if [ -n "$existing_pr" ]; then
+            gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" --title "$pr_title" --body "$pr_body"
+            echo "Updated existing PR #${existing_pr}"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$SYNC_BRANCH" --title "$pr_title" --body "$pr_body"
+          fi

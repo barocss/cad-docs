@@ -1037,8 +1037,11 @@ when it is raised. A code raised in several places has more messages than the on
 | `[ARITHMETIC]` | `core/error-codes.ts (declared)` | — |
 | `[ASSOCIATION]` | `core/error-codes.ts (declared)` | — |
 | `[AXIS]` | `core/error-codes.ts (declared)` | — |
+| `[BAD_DIRECTORY]` | `core/error-codes.ts (declared)` | — |
 | `[BAD_ENTITY]` | `core/error-codes.ts (declared)` | — |
+| `[BAD_GLOBAL]` | `core/error-codes.ts (declared)` | — |
 | `[BAD_NAME]` | `core/error-codes.ts (declared)` | — |
+| `[BAD_PARAMETER]` | `core/error-codes.ts (declared)` | — |
 | `[BAD_TEXT]` | `core/error-codes.ts (declared)` | — |
 | `[BAND]` | `core/error-codes.ts (declared)` | — |
 | `[BAND_CHAIN]` | `core/error-codes.ts (declared)` | — |
@@ -1088,7 +1091,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[CELL_GRID_UNSUPPORTED_FACE]` | `core/error-codes.ts (declared)`, `part` | sketch boundaries are supported on planar target faces; use margin or width/height on cylindrical/curved faces |
 | `[CHAMFER_ANGLE_EXCEEDS_CORNER]` | `core/error-codes.ts (declared)` | — |
 | `[CHART]` | `core/error-codes.ts (declared)` | — |
-| `[CHECK_BREP]` | `brep` | … |
+| `[CHECK_BREP]` | `brep`, `core/error-codes.ts (declared)` | … |
 | `[CLEARANCE_TOO_LARGE]` | `core/error-codes.ts (declared)` | — |
 | `[CLOSURE]` | `core/error-codes.ts (declared)` | — |
 | `[CODEC]` | `core/error-codes.ts (declared)` | — |
@@ -1115,7 +1118,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[CORNER_NOT_SQUARE]` | `core/error-codes.ts (declared)` | — |
 | `[COVERAGE]` | `core/error-codes.ts (declared)` | — |
 | `[CROSSING]` | `core/error-codes.ts (declared)` | — |
-| `[CRUSH_RIB_FACE]` | `part` | … is not a cylindrical face |
+| `[CRUSH_RIB_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a cylindrical face |
 | `[CURVED_ARRANGEMENT]` | `brep`, `core/error-codes.ts (declared)` | … |
 | `[CUT]` | `core/error-codes.ts (declared)` | — |
 | `[CUT_ACROSS_BEND]` | `core/error-codes.ts (declared)` | — |
@@ -1129,12 +1132,20 @@ when it is raised. A code raised in several places has more messages than the on
 | `[DERIVATIVE]` | `core/error-codes.ts (declared)` | — |
 | `[DIMENSION]` | `core/error-codes.ts (declared)` | — |
 | `[DIRECTORY]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_AMBIGUOUS]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_DEGENERATE]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_INPUT]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_NONMANIFOLD]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_NORMAL]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_NOT_FOUND]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_PARALLEL]` | `core/error-codes.ts (declared)` | — |
+| `[DIRECT_EDGE_UNSUPPORTED]` | `core/error-codes.ts (declared)` | — |
 | `[DISTANCE]` | `core/error-codes.ts (declared)` | — |
 | `[DIVISION_ZERO]` | `core/error-codes.ts (declared)` | — |
 | `[DOGBONE_DOES_NOT_FIT]` | `core/error-codes.ts (declared)` | — |
 | `[DOMAIN]` | `core/error-codes.ts (declared)` | — |
-| `[DOME_HEIGHT]` | `features` | dome height must be > 0 mm (got …) |
-| `[DOME_NOT_PLANAR]` | `features` | face … is …; dome requires a planar face |
+| `[DOME_HEIGHT]` | `core/error-codes.ts (declared)`, `features` | dome height must be > 0 mm (got …) |
+| `[DOME_NOT_PLANAR]` | `core/error-codes.ts (declared)`, `features` | face … is …; dome requires a planar face |
 | `[DUPLICATE]` | `core/error-codes.ts (declared)` | — |
 | `[DUPLICATE_NAME]` | `core/error-codes.ts (declared)` | — |
 | `[E57_UNSUPPORTED_VARIANT]` | `core/error-codes.ts (declared)` | — |
@@ -1142,18 +1153,18 @@ when it is raised. A code raised in several places has more messages than the on
 | `[EMBEDDING]` | `core/error-codes.ts (declared)` | — |
 | `[EMPTY_INPUT]` | `core/error-codes.ts (declared)` | — |
 | `[EQUATION_CURVE_ACCURACY]` | `core/error-codes.ts (declared)`, `sketch` | Equation curve aliased onto degenerate sample points at … samples. … |
-| `[EULER]` | `brep` | non-manifold Euler characteristic on solid: V=…, E=…, F=…, L_in=…, S=… -> genus=… |
+| `[EULER]` | `brep`, `core/error-codes.ts (declared)` | non-manifold Euler characteristic on solid: V=…, E=…, F=…, L_in=…, S=… -> genus=… |
 | `[EXPRESSION]` | `core/error-codes.ts (declared)` | — |
-| `[EXTRUDE_ZERO_LENGTH]` | `features` | bounded extrude span is zero |
+| `[EXTRUDE_ZERO_LENGTH]` | `core/error-codes.ts (declared)`, `features` | bounded extrude span is zero |
 | `[EXTRUSION]` | `core/error-codes.ts (declared)` | — |
 | `[FACE]` | `core/error-codes.ts (declared)` | — |
-| `[FACE_DOME_FACE]` | `part` | … is not a planar face |
+| `[FACE_DOME_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a planar face |
 | `[FACE_FILLET_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a planar face (a face fillet takes planes and cylinders: two planes, a plane and a cylinder across or along its axis, or two parallel cylinders) |
 | `[FACE_FILLET_FACES]` | `core/error-codes.ts (declared)`, `part` | … crosses the line where its plane meets the other's |
 | `[FACE_FILLET_NOT_CLEAR]` | `core/error-codes.ts (declared)`, `part` | the round between … and … would … … mm³ (… expected)… |
 | `[FACE_FILLET_PARALLEL]` | `core/error-codes.ts (declared)`, `part` | … and … are parallel: their planes do not meet |
 | `[FACE_FILLET_RADIUS]` | `core/error-codes.ts (declared)`, `part` | a … mm round would not meet … tangentially: the face stops before … mm from the corner |
-| `[FACE_KNURL_FACE]` | `part` | … is not a cylindrical face |
+| `[FACE_KNURL_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a cylindrical face |
 | `[FACE_THREAD_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a cylindrical face |
 | `[FACE_THREAD_NOT_CLEAR]` | `core/error-codes.ts (declared)`, `part` | the wall round … is thinner than the thread needs (… mm past the hole) |
 | `[FACE_THREAD_RELIEF]` | `core/error-codes.ts (declared)`, `part` | the thread on … ends at a shoulder or inside the face: it needs a relief groove (relief > 0) |
@@ -1167,11 +1178,12 @@ when it is raised. A code raised in several places has more messages than the on
 | `[FIT_TABLE]` | `core/error-codes.ts (declared)` | — |
 | `[FIT_TABLE_MISS]` | `core/error-codes.ts (declared)` | — |
 | `[FLANGES_COLLIDE]` | `core/error-codes.ts (declared)` | — |
+| `[FLAT_CUT_OUTSIDE_SHEET]` | `core/error-codes.ts (declared)` | — |
 | `[FLAT_OVERLAPS]` | `core/error-codes.ts (declared)` | — |
 | `[FORMAT]` | `core/error-codes.ts (declared)` | — |
 | `[FRAME]` | `core/error-codes.ts (declared)` | — |
-| `[FROM_FACE_NOT_PARALLEL]` | `features` | from-face start currently requires a face parallel to the sketch plane |
-| `[FROM_FACE_NOT_PLANAR]` | `features` | from-face start requires a planar face (got …) |
+| `[FROM_FACE_NOT_PARALLEL]` | `core/error-codes.ts (declared)`, `features` | from-face start currently requires a face parallel to the sketch plane |
+| `[FROM_FACE_NOT_PLANAR]` | `core/error-codes.ts (declared)`, `features` | from-face start requires a planar face (got …) |
 | `[FULL_ROUND_FACE]` | `core/error-codes.ts (declared)`, `part` | … is not a planar face facing +Z |
 | `[FULL_ROUND_NOT_CLEAR]` | `core/error-codes.ts (declared)`, `part` | the full round of … needs its sides open … mm down from it: material stands beside it |
 | `[FUNCTION_ARGUMENT]` | `core/error-codes.ts (declared)` | — |
@@ -1185,6 +1197,8 @@ when it is raised. A code raised in several places has more messages than the on
 | `[GLOBAL]` | `core/error-codes.ts (declared)` | — |
 | `[GRAPH]` | `core/error-codes.ts (declared)` | — |
 | `[GROOVE_DIMENSIONS]` | `core/error-codes.ts (declared)` | — |
+| `[GUSSET_ANGLE]` | `core/error-codes.ts (declared)` | — |
+| `[GUSSET_BEND_FACE]` | `core/error-codes.ts (declared)` | — |
 | `[GUSSET_FIT]` | `core/error-codes.ts (declared)` | — |
 | `[HIERARCHY]` | `core/error-codes.ts (declared)` | — |
 | `[HOLE_DIMENSIONS]` | `core/error-codes.ts (declared)` | — |
@@ -1238,10 +1252,12 @@ when it is raised. A code raised in several places has more messages than the on
 | `[NOT_A_MEMBER]` | `core/error-codes.ts (declared)` | — |
 | `[NOT_A_SHEET]` | `core/error-codes.ts (declared)` | — |
 | `[NOT_FINITE]` | `core/error-codes.ts (declared)` | — |
+| `[NO_OPPOSING_SKIN]` | `core/error-codes.ts (declared)` | — |
 | `[NUMBER]` | `core/error-codes.ts (declared)` | — |
 | `[NUMERICAL]` | `core/error-codes.ts (declared)` | — |
 | `[OBSERVATION]` | `core/error-codes.ts (declared)` | — |
 | `[OBSTRUCTED_ABOVE]` | `core/error-codes.ts (declared)`, `part` | material … mm above … over the blind drill hole at (…, …): a blind drill hole from that face would cut it |
+| `[OFFSET_FACE_THREAD_FLANK]` | `core/error-codes.ts (declared)`, `part` | Offset face cannot move one piece of a helical thread flank (…). Change the thread's clearance to move every flank, or offset a planar or cylindrical face. |
 | `[OFFSET_FOLDS]` | `blend`, `brep`, `core/error-codes.ts (declared)`, `features`, `io`, `mesh`, `part` | face … curves more tightly than the wall at (…, …): its radius there … mm, the wall … mm — the offset turns over |
 | `[OPENING_AT_A_VERTEX]` | `blend`, `core/error-codes.ts (declared)` | the … … times round the vertex at (…): the wall's ends would touch there; … |
 | `[OPEN_SWEEP_BREP]` | `brep`, `core/error-codes.ts (declared)` | The two fitted walls do not share an exact section at the rail knot. |
@@ -1311,6 +1327,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[SELF_INTERSECTION]` | `core/error-codes.ts (declared)` | — |
 | `[SEW]` | `brep`, `core/error-codes.ts (declared)` | … |
 | `[SHAFT_STEPS]` | `core/error-codes.ts (declared)` | — |
+| `[SHEET_CONVERT_FACE]` | `core/error-codes.ts (declared)` | — |
 | `[SHEET_CROSSES_ITSELF]` | `core/error-codes.ts (declared)` | — |
 | `[SHEET_IN_PIECES]` | `core/error-codes.ts (declared)` | — |
 | `[SHELL]` | `core/error-codes.ts (declared)` | — |
@@ -1323,8 +1340,8 @@ when it is raised. A code raised in several places has more messages than the on
 | `[SHELL_PLANE_NOT_BOUNDING]` | `blend`, `core/error-codes.ts (declared)` | face … is a plane the body crosses (a step, a pocket, a boss's base), at a sharp edge beside a smooth region: not supported yet |
 | `[SHELL_REGIONS_SHARP]` | `blend`, `core/error-codes.ts (declared)` | faces … and … of two smooth regions meet at a sharp edge (at …): shelling there is not supported yet |
 | `[SHELL_VARIABLE_RADIUS]` | `core/error-codes.ts (declared)`, `part` | … varies its radius along a curved edge (…): its hollow's radius along the chain is not the outer one's less the wall; not supported yet |
-| `[SHELL_WALL_UNION]` | `blend`, `core/error-codes.ts (declared)` | the wall's … slabs do not join in any order tried: … |
-| `[SILENT_TOLERANCE_GROWTH]` | `brep` | … entity/entities exceed … mm without a recorded toleranceGrowth reason |
+| `[SHELL_WALL_UNION]` | `blend`, `core/error-codes.ts (declared)` | shelling a solid with … analytic wall slabs exceeds the interactive slab-union limit (…); simplify or shell before adding fine faceted/biarc detail |
+| `[SILENT_TOLERANCE_GROWTH]` | `brep`, `core/error-codes.ts (declared)` | … entity/entities exceed … mm without a recorded toleranceGrowth reason |
 | `[SKELETON_OVERLAP]` | `core/error-codes.ts (declared)` | — |
 | `[SLAB]` | `core/error-codes.ts (declared)` | — |
 | `[SLOTS_OVERLAP]` | `core/error-codes.ts (declared)` | — |
@@ -1335,9 +1352,9 @@ when it is raised. A code raised in several places has more messages than the on
 | `[SOLVER]` | `core/error-codes.ts (declared)` | — |
 | `[SOURCE]` | `core/error-codes.ts (declared)` | — |
 | `[SPAN]` | `core/error-codes.ts (declared)` | — |
-| `[SPLIT_LINE_OBLIQUE_CYLINDER]` | `features` | oblique plane-cylinder split line requires perpendicular plane (cos=…) |
-| `[SPLIT_LINE_PARALLEL]` | `features` | projection direction is parallel to target planar face |
-| `[SPLIT_LINE_SURFACE]` | `features` | projection split-line currently supports planar faces (face is …); use mode: "intersection" or "silhouette" for curved faces |
+| `[SPLIT_LINE_OBLIQUE_CYLINDER]` | `core/error-codes.ts (declared)`, `features` | oblique plane-cylinder split line requires perpendicular plane (cos=…) |
+| `[SPLIT_LINE_PARALLEL]` | `core/error-codes.ts (declared)`, `features` | projection direction is parallel to target planar face |
+| `[SPLIT_LINE_SURFACE]` | `core/error-codes.ts (declared)`, `features` | projection split-line currently supports planar faces (face is …); use mode: "intersection" or "silhouette" for curved faces |
 | `[SQUEEZE_RANGE]` | `core/error-codes.ts (declared)` | — |
 | `[STAGNATION]` | `core/error-codes.ts (declared)` | — |
 | `[STALE]` | `core/error-codes.ts (declared)` | — |
@@ -1368,25 +1385,27 @@ when it is raised. A code raised in several places has more messages than the on
 | `[TABS_OVERLAP]` | `core/error-codes.ts (declared)` | — |
 | `[TAB_EXCEEDS_SLOT]` | `core/error-codes.ts (declared)` | — |
 | `[TANGENCY]` | `core/error-codes.ts (declared)` | — |
-| `[TANGENT_FACES]` | `core/error-codes.ts (declared)` | — |
+| `[TANGENT_FACES]` | `blend`, `core/error-codes.ts (declared)` | edge …: its faces meet tangentially; there is no corner to finish |
 | `[TANGENT_PLANE_NOT_PARALLEL]` | `core/error-codes.ts (declared)`, `features` | Parallel reference plane normal must be perpendicular to the cylinder axis. |
 | `[TANGENT_PLANE_NO_SOLUTION]` | `core/error-codes.ts (declared)`, `features` | Reference point lies strictly inside the cylinder; no tangent plane passes through it. |
 | `[TANGENT_PLANE_SURFACE]` | `core/error-codes.ts (declared)`, `features` | Tangent plane requires a cylindrical, conical, or spherical face; '…' is …. |
 | `[TARGET]` | `core/error-codes.ts (declared)` | — |
 | `[TEXT_TOO_LONG]` | `core/error-codes.ts (declared)` | — |
+| `[THICKNESS_MISMATCH]` | `core/error-codes.ts (declared)` | — |
 | `[THREAD_FLANK_ANGLE]` | `core/error-codes.ts (declared)`, `features`, `part` | flankAngleDeg …° makes root diameter non-positive for diameter … and pitch … |
 | `[THREAD_START_OFFSET]` | `core/error-codes.ts (declared)`, `features`, `part` | startOffset must be a non-negative finite number |
 | `[THREAD_TOLERANCE_CLASS]` | `core/error-codes.ts (declared)`, `features`, `part` | invalid ISO metric tolerance class "…" |
 | `[THREE_POINT_PLANE_COINCIDENT]` | `core/error-codes.ts (declared)`, `features` | Three-point plane requires three distinct points. |
 | `[THREE_POINT_PLANE_COLLINEAR]` | `core/error-codes.ts (declared)`, `features` | Three points are collinear and do not define a unique plane. |
 | `[TOLERANCE]` | `core/error-codes.ts (declared)` | — |
-| `[TOLERANCE_CEILING]` | `brep` | … entity/entities exceed max allowed ceiling … mm (max=… mm) |
+| `[TOLERANCE_CEILING]` | `brep`, `core/error-codes.ts (declared)` | … entity/entities exceed max allowed ceiling … mm (max=… mm) |
 | `[TOLERANCE_GROWTH_INVALID]` | `exact-proof` | invalid previousTolMM … |
 | `[TOLERANCE_GROWTH_REFUSED]` | `brep` | Curved arrangement: … … loose-end gap … mm exceeds base eps … mm under refuse policy (…: …) |
-| `[TOLERANCE_INFLATION]` | `brep` | max tolerance grew …x (… -> … mm) without recorded growth justification |
+| `[TOLERANCE_INFLATION]` | `brep`, `core/error-codes.ts (declared)` | max tolerance grew …x (… -> … mm) without recorded growth justification |
 | `[TOOTH_FORM]` | `core/error-codes.ts (declared)` | — |
 | `[TOO_FEW]` | `core/error-codes.ts (declared)` | — |
 | `[TOPOLOGY]` | `brep`, `core/error-codes.ts (declared)` | coedge … references missing edge … |
+| `[TRANSFORM_CYCLE]` | `core/error-codes.ts (declared)` | — |
 | `[TRANSFORM_FACE_DEGENERATE]` | `core/error-codes.ts (declared)` | — |
 | `[TRANSFORM_FACE_INPUT]` | `core/error-codes.ts (declared)`, `part` | transform-face mode="resize-cylinder" requires radius in mm |
 | `[TRANSFORM_FACE_INVALID]` | `core/error-codes.ts (declared)` | — |
@@ -1417,7 +1436,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[UNSUPPORTED_PROFILE_SHIFT]` | `core/error-codes.ts (declared)` | — |
 | `[UNSUPPORTED_SPRING_KIND]` | `core/error-codes.ts (declared)` | — |
 | `[UNSUPPORTED_TOOTH_FORM]` | `core/error-codes.ts (declared)` | — |
-| `[UP_TO_BODY_MISS]` | `features` | extruded profile does not intersect the target face/body |
+| `[UP_TO_BODY_MISS]` | `core/error-codes.ts (declared)`, `features` | extruded profile does not intersect the target face/body |
 | `[UV]` | `core/error-codes.ts (declared)` | — |
 | `[VALUE]` | `core/error-codes.ts (declared)` | — |
 | `[VERSION]` | `core/error-codes.ts (declared)` | — |

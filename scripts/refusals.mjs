@@ -6,33 +6,59 @@
 // differs from the code.
 // The kernel CAD_ERROR_CODES array also supplies declared codes without a literal message. Such entries have no
 // invented example. Generated text must be refreshed on the matching assembled consumer aggregate.
-//   node scripts/refusals.mjs [--check]
+//   node scripts/refusals.mjs [--check] [--dry-run] [--standalone] [--cad-repo <dir>] [--studio-repo <dir>]
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative, resolve } from 'node:path';
 import { readRefusalSource } from './refusal-source.mjs';
 
-const docs = resolve(import.meta.dirname, '..'), repo = resolve(docs, '../..');
-const target = join(docs, 'docs/reference/_refusals.md');
-const standalone = process.argv.includes('--standalone') || !existsSync(join(repo, 'packages/barocss-cad/src'));
-if (standalone) {
-  if (!existsSync(target) || readFileSync(target, 'utf8').trim().length === 0) {
-    console.error('Standalone mode: missing snapshot docs/reference/_refusals.md');
-    process.exit(1);
-  }
-  process.exit(0);
+const AREAS = Object.freeze([
+  Object.freeze({ title: 'The kernel (`@barocss/cad`)', dir: 'packages/barocss-cad/src', repoKind: 'cad' }),
+  Object.freeze({ title: 'The document model (`@barocss/cad-model`)', dir: 'packages/barocss-cad-model/src', repoKind: 'cad' }),
+  Object.freeze({ title: 'The studio', dir: 'apps/cad-studio/src', repoKind: 'studio' }),
+  Object.freeze({ title: "The studio's servers", dir: 'apps/cad-studio/server', repoKind: 'studio' }),
+]);
+
+/** A literal that is a refusal: its code in brackets at its start, then the message. */
+const BRACKETED = /^\[([A-Z][A-Z0-9_]*)\]\s*([\s\S]*)$/;
+
+function readFlagValue(flag) {
+  const idx = process.argv.indexOf(flag);
+  return idx >= 0 && process.argv[idx + 1] ? resolve(process.argv[idx + 1]) : null;
 }
-const ts = createRequire(join(repo, 'package.json'))('typescript');
-const AREAS = [
-  ['The kernel (`@barocss/cad`)', 'packages/barocss-cad/src'],
-  ['The document model (`@barocss/cad-model`)', 'packages/barocss-cad-model/src'],
-  ['The studio', 'apps/cad-studio/src'],
-  ['The studio\'s servers', 'apps/cad-studio/server'],
-];
+
+function loadTypeScript(docsDir, cadRepoDir) {
+  for (const base of [docsDir, cadRepoDir]) {
+    const pkgJson = join(base, 'package.json');
+    if (!existsSync(pkgJson)) continue;
+    try {
+      return createRequire(pkgJson)('typescript');
+    } catch {
+      // Try next resolution root.
+    }
+  }
+  throw new Error('Could not resolve "typescript". Install dependencies with pnpm install first.');
+}
+
+/** Parse existing `### <title>` sections from `_refusals.md` so missing split-repo sections are preserved. */
+function parseExistingSections(filePath) {
+  const sections = new Map();
+  if (!existsSync(filePath)) return sections;
+  const raw = readFileSync(filePath, 'utf8');
+  const matches = [...raw.matchAll(/^### (.+)$/gm)];
+  for (let i = 0; i < matches.length; i += 1) {
+    const title = matches[i][1].trim();
+    const start = matches[i].index;
+    const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
+    sections.set(title, raw.slice(start, end).trimEnd());
+  }
+  return sections;
+}
 
 /** The .ts files under a folder, in a stable order. */
 function sources(dir) {
   const out = [];
+  if (!existsSync(dir)) return out;
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) out.push(...sources(p));
@@ -40,58 +66,102 @@ function sources(dir) {
   }
   return out;
 }
+
 /** A message as a reader reads it: whitespace folded, cut at a word near 160 characters, pipes escaped. */
 function message(text) {
   let m = text.replace(/\s+/g, ' ').trim();
   if (m.length > 160) m = `${m.slice(0, m.lastIndexOf(' ', 157))} …`;
   return m.replace(/\|/g, '\\|');
 }
+
 /** The folder a file is in, under its area (`chat/part`, or `.` at the top). */
 const folderOf = (root, file) => relative(root, file).split('/').slice(0, -1).join('/') || '.';
 /** The example a code is shown with: its first message of 20 characters or more, else its first. */
 /** (A message that holds comment markers was read wrong, never shown: the scanner's guard.) */
 const readable = m => !/\/\*|\*\/|(^|\s)\/\/\s/.test(m);
-const example = list => { const ok = list.filter(readable); return ok.find(m => m.length >= 20) ?? ok[0] ?? ''; };
+const example = list => {
+  const ok = list.filter(readable);
+  return ok.find(m => m.length >= 20) ?? ok[0] ?? '';
+};
 
-/** A literal that is a refusal: its code in brackets at its start, then the message. */
-const BRACKETED = /^\[([A-Z][A-Z0-9_]*)\]\s*([\s\S]*)$/;
+const docs = resolve(import.meta.dirname, '..');
+const defaultRepo = resolve(docs, '../..');
+const cadRepo = readFlagValue('--cad-repo') ?? defaultRepo;
+const studioRepo = readFlagValue('--studio-repo') ?? defaultRepo;
+const target = join(docs, 'docs/reference/_refusals.md');
+const standalone = process.argv.includes('--standalone') || !existsSync(join(cadRepo, 'packages/barocss-cad/src'));
 
-const codes = AREAS.map(([title, dir]) => {
-  const root = join(repo, dir), found = new Map();
+if (standalone) {
+  if (!existsSync(target) || readFileSync(target, 'utf8').trim().length === 0) {
+    console.error('Standalone mode: missing snapshot docs/reference/_refusals.md');
+    process.exit(1);
+  }
+  process.exit(0);
+}
+
+const ts = loadTypeScript(docs, cadRepo);
+const existingSections = parseExistingSections(target);
+
+const lines = ['<!-- Generated by scripts/refusals.mjs from the sources. Do not edit by hand. -->', ''];
+const sectionStats = [];
+
+for (const area of AREAS) {
+  const repoRoot = area.repoKind === 'cad' ? cadRepo : studioRepo;
+  const root = join(repoRoot, area.dir);
+  if (!existsSync(root)) {
+    const preserved = existingSections.get(area.title);
+    if (preserved) {
+      lines.push(preserved, '');
+      sectionStats.push({ area: area.title, status: 'preserved' });
+    }
+    continue;
+  }
+
+  const found = new Map();
   for (const file of sources(root)) {
     const text = readFileSync(file, 'utf8');
     const parsed = readRefusalSource(ts, file, text);
     // The kernel's registry includes codes whose messages are assembled dynamically.
-    if (dir === 'packages/barocss-cad/src' && relative(root, file) === 'core/error-codes.ts') {
+    if (area.dir === 'packages/barocss-cad/src' && relative(root, file) === 'core/error-codes.ts') {
       if (!parsed.declared.length) throw new Error('CAD_ERROR_CODES is missing or not a literal array');
       for (const code of parsed.declared) {
         const c = found.get(code) ?? { folders: new Set(), messages: [] };
-        c.folders.add('core/error-codes.ts (declared)'); found.set(code, c);
+        c.folders.add('core/error-codes.ts (declared)');
+        found.set(code, c);
       }
     }
     for (const literal of parsed.literals) {
-      const m = BRACKETED.exec(literal); if (!m) continue;
+      const m = BRACKETED.exec(literal);
+      if (!m) continue;
       const code = m[1], said = message(m[2].replace(/\n/g, ' '));
       const c = found.get(code) ?? { folders: new Set(), messages: [] };
-      c.folders.add(folderOf(root, file)); if (said) c.messages.push(said); found.set(code, c);
+      c.folders.add(folderOf(root, file));
+      if (said) c.messages.push(said);
+      found.set(code, c);
     }
   }
-  return [title, found];
-});
 
-const lines = ['<!-- Generated by scripts/refusals.mjs from the sources. Do not edit by hand. -->', ''];
-for (const [title, found] of codes) {
   if (!found.size) continue;
-  lines.push(`### ${title}`, '', '| Code | Declared or raised in | For example |', '|---|---|---|');
+  lines.push(`### ${area.title}`, '', '| Code | Declared or raised in | For example |', '|---|---|---|');
   for (const code of [...found.keys()].sort()) {
     const c = found.get(code);
     lines.push(`| \`[${code}]\` | ${[...c.folders].sort().map(f => `\`${f}\``).join(', ')} | ${example(c.messages) || '—'} |`);
   }
   lines.push('');
+  sectionStats.push({ area: area.title, status: 'generated', codes: found.size });
 }
+
 const text = lines.join('\n');
+let now = '';
+try { now = readFileSync(target, 'utf8'); } catch { /* not written yet */ }
+
 if (process.argv.includes('--check')) {
-  let now = '';
-  try { now = readFileSync(target, 'utf8'); } catch { /* not written yet */ }
-  if (now !== text) { console.error('docs/reference/_refusals.md differs from the sources: run node scripts/refusals.mjs'); process.exit(1); }
-} else writeFileSync(target, text);
+  if (now !== text) {
+    console.error('docs/reference/_refusals.md differs from the sources: run node scripts/refusals.mjs');
+    process.exit(1);
+  }
+} else if (process.argv.includes('--dry-run')) {
+  console.log(JSON.stringify({ file: 'docs/reference/_refusals.md', changed: now !== text, sections: sectionStats }));
+} else {
+  writeFileSync(target, text);
+}

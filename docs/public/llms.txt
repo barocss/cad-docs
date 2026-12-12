@@ -8,7 +8,8 @@
 - [Full Documentation Corpus](/llms-full.txt): Consolidated public markdown documentation
 
 ## Interactive Browser Apps
-- [5-Workspace CAD Studio](/app/): Zero-install pure-TypeScript B-Rep CAD Studio + Quick-Fit mode
+- [5-Workspace CAD Studio](/app/): Zero-install pure-TypeScript B-Rep CAD Studio + Quick-Fit mode (hosted live at https://cad.barocss.com/)
+- [Official CAD Plugin Marketplace](https://cad-plugins.barocss.com/): Verified `@barocss/cad/plugin` v2 extensions, `sha384` SRI ESM bundles & `/registry.json`
 - [BaroCSS Review](/review/): Shareable 3D/2D `.bcad` pull-request reviewer with Before/After diffs and 2D HLR fallback
 
 ## 1-Command MCP Setup
@@ -24,6 +25,7 @@ claude mcp add barocss-cad -- node apps/cad-studio/scripts/cad-mcp.mjs --doc ./p
 - [Compare CAD tools](/compare/): Modern browser and AI-native CAD tools solve very different parts of the hardware engineering stack. This page compares **BaroCSS CAD** against the leading emerging and established CAD platforms on fa
 - [Getting started](/guide/getting-started): Design, prompt, and export your first manufacturable part in 60 seconds — right in the browser with pure TypeScript and WebGPU, zero WASM install.
 - [SDK Quickstart & Starters](/guide/starters): Ship deterministic 3D B-Rep modeling, parametric assemblies, 1-call manufacturing DFM quotes, production 2D engineering drawings (**SVG, PNG, Vector PDF, Layered DXF, Detail Views, BOM & Balloons, ISO
+- [Build & Publish CAD Plugins (SPI v2)](/guide/plugins): `@barocss/cad/plugin` v2 (introduced in **`v0.3.1`**) lets you extend the pure-TypeScript B-Rep kernel, **BaroCSS CAD Studio** (`https://cad.barocss.com/`), and **MCP AI Agents** with a single declara
 - [SDK Master Roadmap (v0.1 → v1.0)](/guide/roadmap): All **13 publishable MIT `@barocss/*` SDK packages** ship under lockstep SemVer (`0.MINOR.PATCH`) during the `0.x` series on the path to **`1.0.0 GA`** ([Versioning & Release Policy](https://github.co
 - [Claude Code, Codex & Live MCP](/guide/claude-codex-mcp): Run BaroCSS CAD directly from **Claude Code**, **OpenAI Codex**, **Cursor**, or any stdio JSON-RPC 2.0 MCP coding agent while watching every parametric B-rep edit stream into a live WebGPU CAD Studio 
 - [Desktop App (Tauri v2) & Model Router](/guide/desktop-app): BaroCSS CAD runs both zero-install in the browser and as a lightweight **Tauri v2 native desktop app** (`apps/cad-desktop`) with OS file associations, a bundled local sidecar daemon (`127.0.0.1:52023`

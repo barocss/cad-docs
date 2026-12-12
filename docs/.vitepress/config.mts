@@ -70,12 +70,13 @@ const topNav: DefaultTheme.NavItem[] = [
   },
   {
     text: 'SDK & API',
-    activeMatch: '^/(?:packages/|guide/(?:embedding|starters|roadmap)|agent/(?:cli|tools|ai-ready))',
+    activeMatch: '^/(?:packages/|guide/(?:embedding|starters|roadmap|plugins)|agent/(?:cli|tools|ai-ready))',
     items: [
       {
         text: 'Core TypeScript Libraries',
         items: [
           { text: 'SDK Quickstart & Starters', link: '/guide/starters' },
+          { text: 'Build & Publish CAD Plugins (SPI v2)', link: '/guide/plugins' },
           { text: 'SDK Master Roadmap (v0.1 → v1.0)', link: '/guide/roadmap' },
           { text: 'CAD Kernel (@barocss/cad)', link: '/packages/cad/' },
           { text: 'Object API Facade', link: '/packages/api' },
@@ -118,6 +119,8 @@ const topNav: DefaultTheme.NavItem[] = [
       { text: 'Physics Verification', link: '/reference/physics-verification' },
     ],
   },
+  { text: 'Studio', link: 'https://cad.barocss.com/' },
+  { text: 'Plugins', link: 'https://cad-plugins.barocss.com/' },
 ];
 
 const siteBase = (() => {

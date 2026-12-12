@@ -19,7 +19,15 @@ export function readRefusalSource(ts, file, text) {
     }
     if (ts.isVariableDeclaration(node) && node.name.getText(sf) === 'CAD_ERROR_CODES') {
       let array = node.initializer;
-      while (array && (ts.isAsExpression(array) || ts.isParenthesizedExpression(array) || ts.isSatisfiesExpression(array))) array = array.expression;
+      while (array) {
+        if (ts.isAsExpression(array) || ts.isParenthesizedExpression(array) || ts.isSatisfiesExpression(array)) {
+          array = array.expression;
+        } else if (ts.isCallExpression(array) && array.arguments.length === 1 && array.expression.getText(sf) === 'Object.freeze') {
+          array = array.arguments[0];
+        } else {
+          break;
+        }
+      }
       if (array && ts.isArrayLiteralExpression(array)) for (const item of array.elements) {
         const code = literalText(item);
         if (code && CODE.test(code)) declared.push(code);

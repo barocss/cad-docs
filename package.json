@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@lezer/markdown": "^1.6.3",
+    "typescript": "^5.9.3",
     "vitepress": "^1.6.4"
   },
   "pnpm": {

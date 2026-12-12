@@ -234,3 +234,40 @@ https://cad.barocss.com/?installPlugin=<your-plugin-id>
 ```
 
 BaroCSS Studio fetches the live registry, verifies the bundle's **`sha384-...` SRI hash** via Web Crypto (`crypto.subtle.digest('SHA-384', ...)`), displays your declared sandbox permissions for user confirmation, and auto-generates the parameter UI directly from your `PluginParamSchema`.
+
+## 5. Studio UI Extensions (`target: 'studio'`) & MCP Auto-Discovery (`v0.4.0`)
+
+Starting in **`v0.4.0`**, plugins can optionally declare **`target: 'studio'`** with a capability-gated **`studioUi`** panel specification (`right-drawer` | `bottom-panel` | `modal`):
+
+```ts
+export default defineCadPlugin({
+  manifest: Object.freeze({
+    spiVersion: 2 as const,
+    id: 'acme-studio-inspector',
+    name: 'ACME Tolerance Assistant',
+    version: '1.0.0',
+    sdkRange: '^0.4.0',
+    license: 'MIT',
+    target: 'studio',
+    permissions: Object.freeze(['brep:read'] as const),
+    studioUi: Object.freeze({
+      panelId: 'acme-tolerance-panel',
+      title: 'Tolerance Assistant',
+      slot: 'right-drawer',
+      capabilities: Object.freeze(['selection:read', 'document:export'] as const),
+      iframeEntry: 'https://plugins.acme.example/tolerance-panel.html',
+    }),
+  }),
+});
+```
+
+- **Strict Sandboxing**: Studio mounts `iframeEntry` inside `<iframe sandbox="allow-scripts">` (never `allow-same-origin`) and gates `postMessage` bridge calls strictly to declared `capabilities` (`selection:read`, `mesh:import`, `feature:insert`, `document:export`). Unsafe URI schemes (`javascript:`, `data:`, `vbscript:`) are rejected at both `defineCadPlugin()` and registry verification time.
+- **Zero-Glue MCP Auto-Discovery (`barocss-cad mcp --plugin`)**: Any `defineCadPlugin()` operation with an `mcp` block is automatically exposed in `tools/list` and validated/executed in `tools/call` by `@barocss/cad-cli`:
+
+```bash
+# Load one or more local/published plugins directly into Claude Code, Cursor, or Codex MCP
+barocss-cad mcp --plugin ./acme-mounting-boss --plugin ./barocss-gears-pro
+
+# Or pass a comma-separated list via environment variable
+BAROCSS_CAD_PLUGINS=./acme-mounting-boss barocss-cad mcp
+```

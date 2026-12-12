@@ -39,7 +39,7 @@ const MANIFEST: CadPluginManifest = Object.freeze({
 });
 
 const PARAMS: PluginParamsRecord = Object.freeze({
-  outerDiameterMm: Object.freeze({
+  outerDiameter: Object.freeze({
     kind: 'length' as const,
     label: 'Outer Diameter',
     defaultMm: 24,
@@ -48,7 +48,7 @@ const PARAMS: PluginParamsRecord = Object.freeze({
     stepMm: 1,
     gizmo: Object.freeze({ kind: 'radial' as const, axis: 'z' as const, anchor: 'origin' as const }),
   }),
-  heightMm: Object.freeze({
+  height: Object.freeze({
     kind: 'length' as const,
     label: 'Boss Height',
     defaultMm: 18,
@@ -57,7 +57,7 @@ const PARAMS: PluginParamsRecord = Object.freeze({
     stepMm: 1,
     gizmo: Object.freeze({ kind: 'linear' as const, axis: 'z' as const, anchor: 'origin' as const }),
   }),
-  boreDiameterMm: Object.freeze({
+  boreDiameter: Object.freeze({
     kind: 'length' as const,
     label: 'Bore Diameter',
     defaultMm: 8,
@@ -110,9 +110,9 @@ export const acmeBossPlugin: DefinedCadPlugin = defineCadPlugin({
         idempotent: true,
       }),
       handler: (feature: Readonly<Record<string, unknown>>, ctx: PartOperationContext) => {
-        const outerDiameterMm = ctx.dim(Number(feature.outerDiameterMm ?? 24), 'outerDiameterMm', true);
-        const heightMm = ctx.dim(Number(feature.heightMm ?? 18), 'heightMm', true);
-        const boreDiameterMm = Number(feature.boreDiameterMm ?? 8);
+        const outerDiameterMm = ctx.dim(Number(feature.outerDiameter ?? 24), 'outerDiameter', true);
+        const heightMm = ctx.dim(Number(feature.height ?? 18), 'height', true);
+        const boreDiameterMm = Number(feature.boreDiameter ?? 8);
         return () => ({ kind: 'solid' as const, brep: buildBossBrep(outerDiameterMm, heightMm, boreDiameterMm) });
       },
     }),
@@ -190,21 +190,40 @@ export default defineCadPlugin({
 });
 ```
 
-## 4. Publish to `barocss/cad-plugins` & 1-Click Studio Install
+## 4. Zero-Clone Local Dev & Automated Publishing (`cad-cli` + `barocss/cad-plugins`)
 
-The official hybrid registry at **[https://github.com/barocss/cad-plugins](https://github.com/barocss/cad-plugins)** accepts two submission formats via Pull Request:
+You never need to clone `barocss/cad` or `barocss/cad-plugins` to author, live-test, and publish a plugin:
 
-1. **In-Repo Plugin (`plugins/<id>/`)**: Commit `barocss-plugin.json` + `index.ts`. CI bundles a self-contained ESM module (`<= 250 KB`, `@barocss/*` externalized), computes its **`sha384-...` Subresource Integrity** hash, executes it headlessly against `@barocss/cad`, renders isometric SVG/PNG 3D previews via `@barocss/cad-projection`, and hosts it at `https://cad-plugins.barocss.com/bundles/<id>.mjs`.
-2. **External Manifest (`registry/<your-org>.json`)**: Register an external GitHub Release or npm package with exact `https://` URLs and a matching `sha384-...` SRI hash. (`verified: true` is maintainer-only and protected by `.github/CODEOWNERS`.)
+```bash
+# 1. Scaffold a standalone plugin repository
+npx @barocss/cad-cli plugin init acme-mounting-boss
+cd acme-mounting-boss
 
-### Security Sandbox & CI Audit Rules
+# 2. Live-test inside BaroCSS Studio via loopback Local Developer Mode
+npx @barocss/cad-cli plugin dev --port 4173
+# Open → https://cad.barocss.com/?devPlugin=http://127.0.0.1:4173/plugin.mjs
+
+# 3. Verify security sandbox, isolated B-Rep execution & emit sha384 SRI manifest
+npx @barocss/cad-cli plugin verify --manifest-out acme-mounting-boss.json
+```
+
+### Submit to the Marketplace (1-Click Issue Form or 1-File PR)
+
+The official hybrid registry at **[https://github.com/barocss/cad-plugins](https://github.com/barocss/cad-plugins)** supports zero-conflict community onboarding:
+
+1. **Zero-Clone Issue Form (Recommended)**: Click **"+ Submit Plugin"** on **[https://cad-plugins.barocss.com/](https://cad-plugins.barocss.com/)** (opens `submit-plugin.yml`). `.github/workflows/onboard-plugin.yml` automatically fetches your remote `.mjs`, verifies exact `sha384` bytes, executes it inside an isolated child process (`env: {}`, `5s` timeout), renders 3D SVG/PNG previews, and opens a PR adding **`registry/community/<id>.json`**.
+2. **Manual 1-File Community PR (`registry/community/<id>.json`)**: 1 plugin per file (zero concurrent PR merge conflicts), exact `https://` URLs, verified `sha384-...` SRI hash, `runtime: "esm"`, and `trust: "community"`.
+3. **In-Repo First-Party / Contributed Plugin (`plugins/<id>/`)**: Commit `barocss-plugin.json` + `index.ts`. CI bundles a self-contained ESM module (`<= 250 KB`, `@barocss/*` externalized), computes `sha384`, and hosts it at `https://cad-plugins.barocss.com/bundles/<id>.mjs`.
+
+### Security Sandbox, Trust Separation & CI Audit Rules
 
 Every Pull Request runs fork-safe `verify-plugin-pr.yml` (`permissions: contents: read`) and publishes a **Plugin Security & B-Rep Audit Summary** in `$GITHUB_STEP_SUMMARY`:
 
+- **Isolated Child-Process Execution**: Untrusted ESM bundles NEVER import into the main CI process — every ESM plugin runs in an isolated worker (`env: {}`, `5s` timeout) that generically tests every declared operation with schema defaults + `checkBrep({ strict: true })`, verifies catalog providers & `createPreviewBrep()`, and asserts disposer rollback.
 - **Approved OSI Licenses**: `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, or `ISC`.
-- **Browser / Worker Sandbox**: Zero `window`, `document`, `localStorage`, `sessionStorage`, `eval()`, `new Function()`, or `node:*` imports in both source and bundled ESM output.
+- **Browser / Worker Sandbox**: Zero `window`, `document`, `localStorage`, `sessionStorage`, `process`, `eval()`, `new Function()`, or `node:*` imports in both source and bundled ESM output.
 - **Explicit Network Allowlist**: `fetch()` is rejected unless `permissions` declares an exact HTTPS domain (`catalog:fetch:https://api.example.com/...`) — wildcards (`*`), `http://`, `localhost`, and raw IP hosts are rejected.
-- **Strict B-Rep & Cleanup Proof**: `createPreviewBrep()` must pass `checkBrep(brep, { strict: true })`, and `plugin.register()`'s disposer must cleanly unregister from `CadPluginRegistry`.
+- **Strict Trust Separation**: Only maintainer-curated IDs in `OFFICIAL_PLUGIN_IDS` receive `verified: true, trust: "official"`. Community plugins always display `trust: "community"` with full SRI & sandbox audit proof.
 
 ### 1-Click Install in BaroCSS CAD Studio
 

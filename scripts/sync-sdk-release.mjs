@@ -124,7 +124,7 @@ function main() {
   }
 
   if (!dryRun && !skipInstall) {
-    runCommand('pnpm', ['install']);
+    runCommand('pnpm', ['install', '--no-frozen-lockfile']);
   }
 
   let tempDir = null;

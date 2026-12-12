@@ -103,7 +103,8 @@ const llmsLines = [
   `- [Full Documentation Corpus](${withSiteBase('/llms-full.txt')}): Consolidated public markdown documentation`,
   '',
   '## Interactive Browser Apps',
-  `- [5-Workspace CAD Studio](${withSiteBase('/app/')}): Zero-install pure-TypeScript B-Rep CAD Studio + Quick-Fit mode`,
+  `- [5-Workspace CAD Studio](${withSiteBase('/app/')}): Zero-install pure-TypeScript B-Rep CAD Studio + Quick-Fit mode (hosted live at https://cad.barocss.com/)`,
+  '- [Official CAD Plugin Marketplace](https://cad-plugins.barocss.com/): Verified `@barocss/cad/plugin` v2 extensions, `sha384` SRI ESM bundles & `/registry.json`',
   `- [BaroCSS Review](${withSiteBase('/review/')}): Shareable 3D/2D \`.bcad\` pull-request reviewer with Before/After diffs and 2D HLR fallback`,
   '',
   '## 1-Command MCP Setup',
@@ -133,7 +134,7 @@ const sdkSections = [
   '',
 ];
 for (const e of entries) {
-  if (!sdkGroups.has(e.group) || e.route.startsWith('/how/')) continue;
+  if ((!sdkGroups.has(e.group) && e.route !== '/guide/plugins') || e.route.startsWith('/how/')) continue;
   sdkSections.push(`---\n\n<!-- Route: ${e.route} -->\n\n${cleanMarkdown(e.file)}`);
 }
 

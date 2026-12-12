@@ -228,7 +228,7 @@ When a user clicks a face, edge, or body in CAD Studio while the bridge is activ
 
 ## 4. Complete Structured MCP Tool Catalog (`barocss-cad mcp`)
 
-`barocss-cad mcp --structured` (`@barocss/cad-cli` `v0.3.0-beta.2`) exposes **30 strongly typed JSON-RPC 2.0 tools** (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`, with optional `--step-log <file.jsonl>` audit logging):
+`barocss-cad mcp --structured` (`@barocss/cad-cli` `v0.3.0`) exposes **30 strongly typed JSON-RPC 2.0 tools** (every tool defines both `inputSchema` and `outputSchema` plus MCP `annotations`, with optional `--step-log <file.jsonl>` audit logging):
 
 | Group | Tools |
 | :--- | :--- |
@@ -240,7 +240,7 @@ When a user clicks a face, edge, or body in CAD Studio while the bridge is activ
 | **Verification & Visual QA** | `check`, `export_snapshot`, `render_preview`, `compare_picture` |
 | **CAD & Manufacturing I/O** | `import_step`, `export_step`, `export_stl`, `export_asset`, `export_drawing` (SVG/PDF/DXF + `breakView`) |
 
-### Direct Manipulation, Overflow & Drawing Export MCP Workflow (`v0.3.0-beta.2`)
+### Direct Manipulation, Overflow & Drawing Export MCP Workflow (`v0.3.0`)
 
 When modifying an existing face, edge, or cylindrical bore/boss directly or exporting 2D drawing sheets:
 

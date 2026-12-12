@@ -1,61 +1,50 @@
 ---
-title: SDK Quickstart & Killer Starters (v0.2.0 / v0.3.0-beta.2)
-description: 1-line install for @barocss/cad (v0.2.0 stable + v0.3.0-beta.2 preview, 13 MIT packages, zero WASM), 6-Pillar SDK Showcase (Fluent Selector DSL, Assembly Solver, 1-Call 6-Process DFM & Quote, Production 2D Drawings, Three.js/R3F Bridge, 10k-Seed Edge Assurance), and 3 Killer Starter Kits.
+title: SDK v0.3.0 Quickstart & Killer Starters
+description: "1-line install for @barocss/cad v0.3.0 (13 MIT packages, zero WASM), 6-Pillar SDK Showcase (Fluent Selector DSL, Assembly Solver, 1-Call 6-Process DFM & Quote, Production 2D Drawings, Three.js/R3F Bridge, 10k-Seed Edge Assurance), and 3 Killer Starter Kits."
 ---
 
 # SDK Quickstart & Killer Starters
 
 Ship deterministic 3D B-Rep modeling, parametric assemblies, 1-call manufacturing DFM quotes, production 2D engineering drawings (**SVG, PNG, Vector PDF, Layered DXF, Detail Views, BOM & Balloons, ISO 128 Hatch, and Curved Break Views**), and ISO 10303 STEP AP242 export in Node.js, browsers, and Cloudflare Workers — in **100% pure TypeScript ESM with zero WebAssembly**.
 
-All **13 MIT `@barocss/*` SDK packages** share lockstep versioning:
-- **Stable**: [`v0.2.0`](https://github.com/barocss/cad/releases/tag/v0.2.0)
-- **Latest Preview**: [`v0.3.0-beta.2`](https://github.com/barocss/cad/releases/tag/v0.3.0-beta.2) (complete **6-Pillar SDK Master Queue** + Wave 9 Smooth Overflow, Layer 2 Direct Manipulation & Instant3D, Selective 2D/3D Edge Extrude, Pipe Manifold Shell, `<2 ms` Ellipse Shell, and 30-tool MCP)
+All **13 MIT `@barocss/*` SDK packages** share lockstep versioning — latest official stable release: **[`v0.3.0`](https://github.com/barocss/cad/releases/tag/v0.3.0)** (complete **6-Pillar SDK Master Queue** + Wave 9 Smooth Overflow, Layer 2 Direct Manipulation & Instant3D, Selective 2D/3D Edge Extrude, Pipe Manifold Shell, `<2 ms` Ellipse Shell, and 30-tool MCP).
 
 See [Changelog](https://github.com/barocss/cad-docs/blob/main/CHANGELOG.md) and [SDK Master Roadmap](/guide/roadmap).
 
-## 1. One-Line Install (`v0.2.0` Stable / `v0.3.0-beta.2` Preview)
+## 1. One-Line Install (`v0.3.0` Official Stable)
 
 Install directly from GitHub Release tarballs or pin all 13 MIT packages via `pnpm.overrides`:
 
 ::: code-group
 
-```bash [v0.2.0 Stable (GitHub Tarballs)]
+```bash [v0.3.0 Stable (GitHub Tarballs)]
 npm install \
-  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-0.2.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-projection-0.2.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-react-0.2.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-model-0.2.0.tgz \
-  https://github.com/barocss/cad/releases/download/v0.2.0/barocss-cad-cli-0.2.0.tgz
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-cae-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-interop-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-projection-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-react-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-model-0.3.0.tgz \
+  https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-cli-0.3.0.tgz
 ```
 
-```bash [v0.3.0-beta.2 Preview (GitHub Tarballs)]
-npm install \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-cae-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-interop-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-projection-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-react-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-model-0.3.0-beta.2.tgz \
-  https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-cli-0.3.0-beta.2.tgz
-```
-
-```json [pnpm.overrides (All 13 MIT Tarballs — v0.3.0-beta.2)]
+```json [pnpm.overrides (All 13 MIT Tarballs — v0.3.0)]
 {
   "pnpm": {
     "overrides": {
-      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-0.3.0-beta.2.tgz",
-      "@barocss/cad-frames": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-frames-0.3.0-beta.2.tgz",
-      "@barocss/cad-sheet": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-sheet-0.3.0-beta.2.tgz",
-      "@barocss/cad-parts": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-parts-0.3.0-beta.2.tgz",
-      "@barocss/cad-cae": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-cae-0.3.0-beta.2.tgz",
-      "@barocss/cad-interop": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-interop-0.3.0-beta.2.tgz",
-      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-projection-0.3.0-beta.2.tgz",
-      "@barocss/physics": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-physics-0.3.0-beta.2.tgz",
-      "@barocss/gpu": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-gpu-0.3.0-beta.2.tgz",
-      "@barocss/viewer": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-viewer-0.3.0-beta.2.tgz",
-      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-react-0.3.0-beta.2.tgz",
-      "@barocss/cad-model": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-model-0.3.0-beta.2.tgz",
-      "@barocss/cad-cli": "https://github.com/barocss/cad/releases/download/v0.3.0-beta.2/barocss-cad-cli-0.3.0-beta.2.tgz"
+      "@barocss/cad": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-0.3.0.tgz",
+      "@barocss/cad-frames": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-frames-0.3.0.tgz",
+      "@barocss/cad-sheet": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-sheet-0.3.0.tgz",
+      "@barocss/cad-parts": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-parts-0.3.0.tgz",
+      "@barocss/cad-cae": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-cae-0.3.0.tgz",
+      "@barocss/cad-interop": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-interop-0.3.0.tgz",
+      "@barocss/cad-projection": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-projection-0.3.0.tgz",
+      "@barocss/physics": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-physics-0.3.0.tgz",
+      "@barocss/gpu": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-gpu-0.3.0.tgz",
+      "@barocss/viewer": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-viewer-0.3.0.tgz",
+      "@barocss/cad-react": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-react-0.3.0.tgz",
+      "@barocss/cad-model": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-model-0.3.0.tgz",
+      "@barocss/cad-cli": "https://github.com/barocss/cad/releases/download/v0.3.0/barocss-cad-cli-0.3.0.tgz"
     }
   }
 }
@@ -63,7 +52,7 @@ npm install \
 
 :::
 
-## 2. 6-Pillar SDK Master Queue Showcase (`v0.3.0-beta.2`)
+## 2. 6-Pillar SDK Master Queue Showcase (`v0.3.0`)
 
 ### Pillar 1 — Fluent Topology Selector DSL (`@barocss/cad/api`)
 
@@ -307,10 +296,10 @@ const step = await client.exportStep(outputOf(snapshot, housing.bodies()[0]).bre
 
 ```bash [CLI & 30-Tool Structured MCP (@barocss/cad-cli)]
 # Register the official barocss-cad SKILL.md + MCP server for Claude Code & Codex
-npx @barocss/cad-cli@0.3.0-beta.2 init --client claude,codex
+npx @barocss/cad-cli@0.3.0 init --client claude,codex
 
 # Launch the 30-tool structured stdio JSON-RPC 2.0 MCP server (incl. export_drawing + --step-log)
-npx @barocss/cad-cli@0.3.0-beta.2 mcp --structured --workspace ./parts --step-log ./cad-audit.jsonl
+npx @barocss/cad-cli@0.3.0 mcp --structured --workspace ./parts --step-log ./cad-audit.jsonl
 ```
 
 :::
@@ -328,7 +317,7 @@ Measured on Apple M3 Max (Node.js v22.19.0) and recorded in [`BENCHMARKS.md`](ht
 | **Boolean-Chain Scaling Slope** (12 / 24 / 48 bosses) | slope ≤ 1.2 | **1.14** (61.8 / 118.6 / 301.1 ms) | PASS |
 | **Curved-Boolean Analytical Oracles** (`rb4-oracle` + corpus sweep) | 100% pass | **94 / 94 PASS** (max rel. vol. err `2.65e-8`) | PASS |
 | **STEP AP214 Roundtrip Verification** (7 corpus solids) | Exact volume | **7 / 7 PASS** (max rel. vol. drift `2.68e-16`) | PASS |
-| **Enterprise Fuzz & Edge Sandbox** (`v0.3.0-beta.2`) | 0 crashes | **`10,000`-seed fuzzer + `12/12` Edge/Worker VM PASS** | PASS |
+| **Enterprise Fuzz & Edge Sandbox** (`v0.3.0`) | 0 crashes | **`10,000`-seed fuzzer + `12/12` Edge/Worker VM PASS** | PASS |
 | **DXF Parse → 3D B-Rep Extrude** (`dxf-import-extrude`, 6 holes) | — | **13.5 ms** (20 faces) | PASS |
 | **Curved 2D HLR Projection** (`hidden-lines-tee60`) | — | **42.8 ms** (21 faces) | PASS |
 
@@ -409,7 +398,7 @@ node cli.mjs --out ./agent-out
 3. When a rule fails — as demonstrated in `defaultCandidateGenerator`, where Attempt 1 picks an oversized center bore — returns structured actionable feedback (for example, `Minimum radial wall violation: ...`) so the agent repairs its parameters on Attempt 2.
 4. Once all gates pass, emits `ai-verified-bracket.step` (`exportStep`) and `ai-verified-bracket-4view.svg` (`projectFourViews` + `renderSvg`) for automated VLM or human inspection.
 
-## 6. Complete MIT SDK Inventory (13 Packages — `v0.2.0` / `v0.3.0-beta.2`)
+## 6. Complete MIT SDK Inventory (13 Packages — `v0.3.0`)
 
 | Package | Role | Docs |
 | --- | --- | --- |
@@ -429,6 +418,6 @@ node cli.mjs --out ./agent-out
 
 ## Next Steps
 
-- Track `v0.3.0-beta.2` → `v1.0.0 GA` milestones on the [SDK Master Roadmap](/guide/roadmap).
+- Track `v0.3.0` → `v1.0.0 GA` milestones on the [SDK Master Roadmap](/guide/roadmap).
 - Connect Claude Code, Codex, or Cursor to all 30 MCP tools in [Claude Code, Codex & Live Studio MCP](/guide/claude-codex-mcp).
 - Explore the [Object API Facade (`/packages/api`)](/packages/api) and [Refusal codes](/reference/refusals).

@@ -50,7 +50,7 @@
 | `[BOUNDARY]` | `core/error-codes.ts (declared)` | — |
 | `[BRANCH]` | `core/error-codes.ts (declared)` | — |
 | `[BREP_EULER]` | `core/error-codes.ts (declared)` | — |
-| `[BUDGET]` | `core/error-codes.ts (declared)` | — |
+| `[BUDGET]` | `core/error-codes.ts (declared)`, `io`, `mesh` | STEP maxBytes must be a positive integer (got …). |
 | `[BUTT_NOT_ON_A_FACE]` | `core/error-codes.ts (declared)` | — |
 | `[BUTT_ON_CURVED_MEMBER]` | `core/error-codes.ts (declared)` | — |
 | `[BUTT_ON_OPEN_SIDE]` | `core/error-codes.ts (declared)` | — |

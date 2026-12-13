@@ -1204,6 +1204,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[HOLE_DIMENSIONS]` | `core/error-codes.ts (declared)` | — |
 | `[IDEAL_MODEL]` | `core/error-codes.ts (declared)` | — |
 | `[IDENTITY]` | `core/error-codes.ts (declared)` | — |
+| `[IGES_TRIMMED_SURFACE_UNSUPPORTED]` | `core/error-codes.ts (declared)` | — |
 | `[INCIDENCE]` | `core/error-codes.ts (declared)` | — |
 | `[INPUT]` | `core/error-codes.ts (declared)` | — |
 | `[INSERTION]` | `core/error-codes.ts (declared)` | — |
@@ -1211,7 +1212,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[INVALID_DOCUMENT]` | `core/error-codes.ts (declared)` | — |
 | `[INVALID_FORMAT]` | `core/error-codes.ts (declared)` | — |
 | `[INVALID_HEADER]` | `core/error-codes.ts (declared)` | — |
-| `[INVALID_INPUT]` | `core/error-codes.ts (declared)`, `features` | … must be a finite [x, y, z] point. |
+| `[INVALID_INPUT]` | `analysis`, `brep`, `core/error-codes.ts (declared)`, `exact-proof`, `features` | CoW B-Rep rollmark: … |
 | `[INVOLUTE_INTERFERENCE]` | `core/error-codes.ts (declared)` | — |
 | `[ISO]` | `core/error-codes.ts (declared)` | — |
 | `[JOINERY_IN_PIECES]` | `core/error-codes.ts (declared)` | — |
@@ -1395,6 +1396,7 @@ when it is raised. A code raised in several places has more messages than the on
 | `[THREAD_FLANK_ANGLE]` | `core/error-codes.ts (declared)`, `features`, `part` | flankAngleDeg …° makes root diameter non-positive for diameter … and pitch … |
 | `[THREAD_START_OFFSET]` | `core/error-codes.ts (declared)`, `features`, `part` | startOffset must be a non-negative finite number |
 | `[THREAD_TOLERANCE_CLASS]` | `core/error-codes.ts (declared)`, `features`, `part` | invalid ISO metric tolerance class "…" |
+| `[THREAD_WALL_BREAKTHROUGH]` | `core/error-codes.ts (declared)`, `part` | internal M… thread groove (depth … mm) breaks through the … mm wall around … |
 | `[THREE_POINT_PLANE_COINCIDENT]` | `core/error-codes.ts (declared)`, `features` | Three-point plane requires three distinct points. |
 | `[THREE_POINT_PLANE_COLLINEAR]` | `core/error-codes.ts (declared)`, `features` | Three points are collinear and do not define a unique plane. |
 | `[TOLERANCE]` | `core/error-codes.ts (declared)` | — |
